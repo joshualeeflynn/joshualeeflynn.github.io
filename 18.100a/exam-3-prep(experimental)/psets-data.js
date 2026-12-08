@@ -220,12 +220,14 @@
       "number": 8,
       "title": "Pset 8",
       "source": "pset/pset8.tex",
+      "solutionSource": "pset/pset8-solutions.tex",
       "problems": [
         {
           "id": "pset8-1",
           "number": 1,
           "title": "Uniform continuity on a half-line",
           "statement": "<p>Consider the functions \\(f(x)=\\sqrt{x}\\) and \\(g(x)=x^2\\) on \\([0,\\infty)\\).</p>\n<ol type=\"a\">\n<li><p>Prove that for all \\(x,y\\geq 0\\),</p>\n\\[|\\sqrt{x}-\\sqrt{y}|^2\\leq |x-y|.\\]\n<p>Use this inequality and the definition of uniform continuity to prove that \\(f\\) is uniformly continuous on \\([0,\\infty)\\). Give an explicit choice of \\(\\delta\\) for each \\(\\varepsilon&gt;0\\).</p></li>\n<li>Is \\(g\\) uniformly continuous on \\([0,\\infty)\\)? Justify your answer.</li>\n</ol>",
+          "solution": "<p><strong>(a)</strong> For \\(x,y\\geq 0\\), we have \\(|\\sqrt{x}-\\sqrt{y}|\\leq\\sqrt{x}+\\sqrt{y}\\). Thus</p>\n\\[|\\sqrt{x}-\\sqrt{y}|^2\n\\leq |\\sqrt{x}-\\sqrt{y}|(\\sqrt{x}+\\sqrt{y})=|x-y|.\\]\n<p>Given \\(\\varepsilon&gt;0\\), choose \\(\\delta=\\varepsilon^2\\). For all \\(x,y\\in[0,\\infty)\\) with \\(|x-y|&lt;\\delta\\), the bound gives \\(|\\sqrt{x}-\\sqrt{y}|^2&lt;\\varepsilon^2\\), hence \\(|\\sqrt{x}-\\sqrt{y}|&lt;\\varepsilon\\). This proves uniform continuity.</p>\n<p><strong>(b)</strong> No. Fix \\(\\varepsilon=1\\). For any \\(\\delta&gt;0\\), choose \\(n\\in\\mathbb{N}\\) with \\(1/n&lt;\\delta\\), and take \\(x=n\\), \\(y=n+1/n\\). Then</p>\n\\[|x-y|=\\frac1n&lt;\\delta,\\qquad |g(y)-g(x)|=2+\\frac1{n^2}&gt;1.\\]\n<p>Thus no \\(\\delta&gt;0\\) works for this \\(\\varepsilon\\).</p>",
           "topicGroups": [
             {
               "label": "Part (a)",
@@ -246,6 +248,7 @@
           "number": 2,
           "title": "First and second derivatives at zero",
           "statement": "<p>Define \\(h:\\mathbb{R}\\to\\mathbb{R}\\) by \\(h(x)=x|x|\\).</p>\n<ol type=\"a\">\n<li>Use the definition of the derivative to compute \\(h'(0)\\).</li>\n<li>Compute \\(h'(x)\\) for \\(x\\neq 0\\). Does \\(h''(0)\\) exist? Justify your answer.</li>\n</ol>",
+          "solution": "<p><strong>(a)</strong> Since \\(h(0)=0\\), the definition of the derivative gives</p>\n\\[h'(0)=\\lim_{t\\to 0}\\frac{h(t)-h(0)}{t}\n=\\lim_{t\\to 0}\\frac{t|t|}{t}=\\lim_{t\\to 0}|t|=0.\\]\n<p><strong>(b)</strong> For \\(x&gt;0\\), \\(h(x)=x^2\\) and \\(h'(x)=2x\\). For \\(x&lt;0\\), \\(h(x)=-x^2\\) and \\(h'(x)=-2x\\). Together with part (a), this gives \\(h'(x)=2|x|\\) for every \\(x\\). For \\(t\\ne 0\\), the difference quotient</p>\n\\[\\frac{h'(t)-h'(0)}{t}=\\frac{2|t|}{t}\\]\n<p>equals \\(-2\\) for \\(t&lt;0\\) and \\(2\\) for \\(t&gt;0\\). The one-sided limits differ, so \\(h''(0)\\) does not exist.</p>",
           "topicGroups": [
             {
               "label": "Part (a)",
@@ -269,6 +272,7 @@
           "number": 3,
           "title": "Zeros of a twice differentiable function",
           "statement": "<p>Let \\(a&lt;b\\), and let \\(f:[a,b]\\to\\mathbb{R}\\) be continuous on \\([a,b]\\) and twice differentiable on \\((a,b)\\). Suppose \\(f''(x)&gt;0\\) for every \\(x\\in(a,b)\\). Use Rolle's theorem to prove that \\(f\\) has at most two distinct zeros in \\([a,b]\\).</p>",
+          "solution": "<p>Suppose \\(f\\) has three distinct zeros \\(z_1&lt;z_2&lt;z_3\\) in \\([a,b]\\). Applying Rolle's theorem on \\([z_1,z_2]\\) and \\([z_2,z_3]\\) gives \\(u\\in(z_1,z_2)\\) and \\(v\\in(z_2,z_3)\\) such that \\(f'(u)=f'(v)=0\\). Since \\(f'\\) is differentiable on \\((a,b)\\), it is continuous on \\([u,v]\\subset(a,b)\\) and differentiable on \\((u,v)\\). Rolle's theorem applied to \\(f'\\) now gives \\(w\\in(u,v)\\) with \\(f''(w)=0\\), contradicting \\(f''&gt;0\\) on \\((a,b)\\). Thus \\(f\\) has at most two distinct zeros.</p>",
           "topicGroups": [
             {
               "label": "Main tools",
@@ -284,6 +288,7 @@
           "number": 4,
           "title": "An estimate for a fixed point",
           "statement": "<p>Let \\(f:[0,1]\\to[0,1]\\) be continuous on \\([0,1]\\) and differentiable on \\((0,1)\\). Suppose \\(|f'(t)|\\leq 1/2\\) for every \\(t\\in(0,1)\\). Let \\(c\\in[0,1]\\) be a fixed point of \\(f\\). Use the Mean Value Theorem to prove that</p>\n\\[|x-c|\\leq 2|x-f(x)|\\qquad\\text{for every }x\\in[0,1].\\]\n<p>Conclude that \\(c\\) is the unique fixed point of \\(f\\).</p>",
+          "solution": "<p>For \\(x=c\\), both sides are zero. Fix \\(x\\in[0,1]\\) with \\(x\\ne c\\). By the Mean Value Theorem, there is a \\(t\\) strictly between \\(x\\) and \\(c\\) such that</p>\n\\[|f(x)-c|=|f(x)-f(c)|=|f'(t)|\\,|x-c|\\leq\\tfrac12|x-c|.\\]\n<p>The triangle inequality gives</p>\n\\[|x-c|\\leq |x-f(x)|+|f(x)-c|\\leq |x-f(x)|+\\tfrac12|x-c|.\\]\n<p>Subtracting \\(\\tfrac12|x-c|\\) gives the desired bound. If \\(d\\) is another fixed point, then \\(|d-c|\\leq 2|d-f(d)|=0\\), so \\(d=c\\).</p>",
           "topicGroups": [
             {
               "label": "Main tools",
@@ -299,6 +304,7 @@
           "number": 5,
           "title": "Taylor approximation of sine",
           "statement": "<p>Let \\(f(x)=\\sin x\\), and let \\(P_n\\) denote its Taylor polynomial of order \\(n\\) at \\(0\\).</p>\n<ol type=\"a\">\n<li>Find \\(P_3(x)\\).</li>\n<li><p>Use Taylor's theorem with remainder to prove that for every \\(x\\in[-1,1]\\),</p>\n\\[|\\sin x-P_3(x)|\\leq\\frac{|x|^5}{120}.\\]</li>\n</ol>\n<p><strong>Hint for (b).</strong> Compare \\(P_3\\) and \\(P_4\\).</p>",
+          "solution": "<p><strong>(a)</strong> At \\(0\\), the values of \\(f,f',f'',f'''\\) are \\(0,1,0,-1\\), respectively. Thus \\(P_3(x)=x-x^3/6\\).</p>\n<p><strong>(b)</strong> Since \\(f^{(4)}(0)=\\sin 0=0\\), we have \\(P_4=P_3\\). For \\(x\\in[-1,1]\\) with \\(x\\ne 0\\), Taylor's theorem gives a \\(t\\) between \\(0\\) and \\(x\\) such that</p>\n\\[\\sin x-P_3(x)=\\frac{f^{(5)}(t)}{5!}\\,x^5\n=\\frac{\\cos t}{120}\\,x^5.\\]\n<p>Taking absolute values and using \\(|\\cos t|\\leq 1\\) gives the stated bound. At \\(x=0\\), both sides are zero.</p>",
           "topicGroups": [
             {
               "label": "Part (a)",
@@ -322,6 +328,7 @@
           "number": 6,
           "title": "Tags and Riemann sums",
           "statement": "<p>Let \\(a&lt;b\\), and let \\(f:[a,b]\\to\\mathbb{R}\\) be continuous.</p>\n<ol type=\"a\">\n<li><p>Fix \\(a&lt;c&lt;b\\) and choose tags \\(\\xi_1\\in[a,c]\\) and \\(\\xi_2\\in[c,b]\\). Prove that there exists a tag \\(\\xi\\in[\\xi_1,\\xi_2]\\) such that</p>\n\\[f(\\xi)(b-a)=f(\\xi_1)(c-a)+f(\\xi_2)(b-c).\\]</li>\n<li><p>Deduce that for every tagged partition \\((\\underline{x},\\underline{\\xi})\\) of \\([a,b]\\), there exists \\(\\eta\\in[a,b]\\) such that</p>\n\\[S_f(\\underline{x},\\underline{\\xi})=f(\\eta)(b-a).\\]</li>\n</ol>",
+          "solution": "<p><strong>(a)</strong> Divide the desired identity by \\(b-a\\). The required value of \\(f(\\xi)\\) is</p>\n\\[H=\\frac{c-a}{b-a}f(\\xi_1)+\\frac{b-c}{b-a}f(\\xi_2).\\]\n<p>The two coefficients are positive and sum to \\(1\\), so \\(H\\) lies between \\(f(\\xi_1)\\) and \\(f(\\xi_2)\\). If these values are equal, take \\(\\xi=\\xi_1\\). Otherwise, the Intermediate Value Theorem on \\([\\xi_1,\\xi_2]\\) gives \\(\\xi\\) with \\(f(\\xi)=H\\). Multiplying by \\(b-a\\) proves the identity.</p>\n<p><strong>(b)</strong> Merge the first two adjacent subintervals. By part (a), there is a tag in the merged interval whose contribution is exactly the sum of the two original contributions. The other terms are unchanged, so the new tagged partition has the same Riemann sum. Repeat until only \\([a,b]\\) remains. If the original partition had one subinterval, no merge is needed. In either case its final tag \\(\\eta\\in[a,b]\\) satisfies \\(S_f(\\underline{x},\\underline{\\xi})=f(\\eta)(b-a)\\).</p>",
           "topicGroups": [
             {
               "label": "Part (a)",
@@ -344,6 +351,7 @@
           "number": 7,
           "title": "Strict inequalities for integrals",
           "statement": "<p>Let \\(a&lt;b\\).</p>\n<ol type=\"a\">\n<li>Let \\(h:[a,b]\\to\\mathbb{R}\\) be continuous. Suppose \\(h(x)\\geq 0\\) for every \\(x\\in[a,b]\\) and \\(h(c)&gt;0\\) for some \\(c\\in[a,b]\\). Prove that \\(\\displaystyle\\int_a^b h&gt;0\\).</li>\n<li><p>Let \\(f,g:[a,b]\\to\\mathbb{R}\\) be continuous. Suppose \\(f(x)\\leq g(x)\\) for every \\(x\\in[a,b]\\) and \\(f(c)&lt;g(c)\\) for some \\(c\\in[a,b]\\). Deduce that</p>\n\\[\\int_a^b f&lt;\\int_a^b g.\\]</li>\n</ol>\n<p><strong>Hint for (a).</strong> Find a subinterval of positive length on which \\(h(x)\\geq h(c)/2\\).</p>",
+          "solution": "<p><strong>(a)</strong> Since \\(h(c)&gt;0\\), continuity at \\(c\\) gives \\(\\delta&gt;0\\) such that \\(h(x)&gt;h(c)/2\\) whenever \\(x\\in[a,b]\\) and \\(|x-c|&lt;\\delta\\). Take</p>\n\\[u=\\max\\{a,c-\\delta/2\\},\\qquad v=\\min\\{b,c+\\delta/2\\}.\\]\n<p>Since \\(a&lt;b\\), we have \\(u&lt;v\\) even if \\(c\\) is an endpoint. On \\([u,v]\\) we have \\(h\\geq h(c)/2\\), and \\(h\\geq 0\\) on the rest of \\([a,b]\\). Additivity and the bounds for the integral give</p>\n\\[\\int_a^b h\\ \\geq\\ \\int_u^v h\\ \\geq\\ \\frac{h(c)}{2}(v-u)&gt;0.\\]\n<p><strong>(b)</strong> Take \\(h=g-f\\). This function is continuous and nonnegative on \\([a,b]\\), and \\(h(c)=g(c)-f(c)&gt;0\\). By part (a) and linearity,</p>\n\\[0&lt;\\int_a^b(g-f)=\\int_a^b g-\\int_a^b f.\\]\n<p>Hence \\(\\int_a^b f&lt;\\int_a^b g\\).</p>",
           "topicGroups": [
             {
               "label": "Part (a)",
@@ -364,7 +372,127 @@
           ]
         }
       ],
-      "sourceSha256": "225ab0127b92dc27b01286711876e71e36ef4ff08db2065ad5201c6d63f2a53d"
+      "sourceSha256": "225ab0127b92dc27b01286711876e71e36ef4ff08db2065ad5201c6d63f2a53d",
+      "solutionSourceSha256": "a8a63ef13c2f3500256a293d881631c03c956f7043c09ea59f5fe10ff10054c3"
+    },
+    {
+      "id": "pset9",
+      "number": 9,
+      "title": "Pset 9",
+      "source": "pset/pset9.tex",
+      "solutionSource": "pset/pset9-solutions.tex",
+      "problems": [
+        {
+          "id": "pset9-1",
+          "number": 1,
+          "title": "Pointwise and uniform convergence on two intervals",
+          "statement": "<p>For each \\(n\\in\\mathbb{N}\\), define \\(f_n:[0,1]\\to\\mathbb{R}\\) by</p>\n\\[f_n(x)=\\frac{nx}{1+n^2x^2}.\\]\n<ol type=\"a\">\n<li><p>Find the pointwise limit of \\(\\{f_n\\}\\) on \\([0,1]\\).</p></li>\n<li><p>Does \\(\\{f_n\\}\\) converge uniformly on \\([0,1]\\)? Justify your answer using the definition of uniform convergence.</p></li>\n<li><p>Fix \\(0&lt;a&lt;1\\). Prove that \\(\\{f_n\\}\\) converges uniformly on \\([a,1]\\).</p></li>\n</ol>",
+          "solution": "<p><strong>(a)</strong> The pointwise limit is zero. Indeed, \\(f_n(0)=0\\) for every \\(n\\), and for each fixed \\(x\\in(0,1]\\),</p>\n\\[0\\leq f_n(x)=\\frac{nx}{1+n^2x^2}\\leq\\frac{nx}{n^2x^2}\n=\\frac{1}{nx}\\longrightarrow 0.\\]\n<p><strong>(b)</strong> No. The only possible uniform limit is zero by (a). Take \\(\\varepsilon=1/4\\). For every \\(N\\in\\mathbb{N}\\), the point \\(1/N\\in[0,1]\\) gives \\(|f_N(1/N)-0|=1/2&gt;\\varepsilon\\) at \\(n=N\\).</p>\n<p><strong>(c)</strong> Fix \\(\\varepsilon&gt;0\\) and choose \\(N\\in\\mathbb{N}\\) with \\(1/(Na)&lt;\\varepsilon\\). For every \\(n\\geq N\\) and \\(x\\in[a,1]\\), part (a) gives \\(0\\leq f_n(x)\\leq 1/(nx)\\leq 1/(Na)&lt;\\varepsilon\\). Thus \\(f_n\\to 0\\) uniformly on \\([a,1]\\).</p>",
+          "topicGroups": [
+            {
+              "label": "Part (a)",
+              "topicIds": [
+                "pointwise-convergence",
+                "sequence-limit-facts"
+              ]
+            },
+            {
+              "label": "Part (b)",
+              "topicIds": [
+                "uniform-convergence",
+                "uniform-implies-pointwise"
+              ]
+            },
+            {
+              "label": "Part (c)",
+              "topicIds": [
+                "uniform-convergence"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pset9-2",
+          "number": 2,
+          "title": "Uniform convergence of variable-upper-limit integrals",
+          "statement": "<p>Let \\(f_n,f:[0,1]\\to\\mathbb{R}\\) be continuous, and suppose \\(f_n\\to f\\) uniformly on \\([0,1]\\). Define</p>\n\\[F_n(x)=\\int_0^x f_n(t)\\,dt,\\qquad F(x)=\\int_0^x f(t)\\,dt.\\]\n<p>Prove that \\(F_n\\to F\\) uniformly on \\([0,1]\\).</p>",
+          "solution": "<p>Fix \\(\\varepsilon&gt;0\\). By uniform convergence, choose \\(N\\) such that \\(|f_n(t)-f(t)|&lt;\\varepsilon/2\\) for every \\(n\\geq N\\) and \\(t\\in[0,1]\\). For each such \\(n\\) and every \\(x\\in[0,1]\\),</p>\n\\[|F_n(x)-F(x)|\n\\leq\\int_0^x |f_n(t)-f(t)|\\,dt\n\\leq x\\frac{\\varepsilon}{2}\\leq\\frac{\\varepsilon}{2}&lt;\\varepsilon.\\]\n<p>The same \\(N\\) works for every \\(x\\), so \\(F_n\\to F\\) uniformly on \\([0,1]\\).</p>",
+          "topicGroups": [
+            {
+              "label": "Main tools",
+              "topicIds": [
+                "uniform-convergence",
+                "interchanging-limits-and-integrals",
+                "integral-linearity",
+                "integral-triangle-inequality",
+                "integral-bounds"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pset9-3",
+          "number": 3,
+          "title": "Uniform convergence by the Weierstrass M-test",
+          "statement": "<p>Use the Weierstrass M-test to prove that the series</p>\n\\[\\sum_{n=1}^{\\infty}\\frac{1}{n^2+x^2}\\]\n<p>converges uniformly on \\(\\mathbb{R}\\).</p>",
+          "solution": "<p>For every \\(n\\geq1\\) and \\(x\\in\\mathbb{R}\\), we have \\(0&lt;1/(n^2+x^2)\\leq 1/n^2\\). Since \\(\\sum_{n=1}^{\\infty}1/n^2\\) is a convergent \\(p\\)-series, the Weierstrass M-test gives uniform convergence on \\(\\mathbb{R}\\).</p>",
+          "topicGroups": [
+            {
+              "label": "Main tools",
+              "topicIds": [
+                "weierstrass-m-test"
+              ]
+            }
+          ],
+          "extraTopics": [
+            "Convergence of the numerical p-series for p = 2."
+          ]
+        },
+        {
+          "id": "pset9-4",
+          "number": 4,
+          "title": "A sum from the derivative of the geometric series",
+          "statement": "<p>For \\(|x|&lt;1\\), differentiate \\(\\sum_{n=0}^{\\infty}x^n=1/(1-x)\\) term by term to compute</p>\n\\[\\sum_{n=1}^{\\infty}\\frac{n}{2^n}.\\]",
+          "solution": "<p>The geometric series has radius of convergence \\(1\\), so term-by-term differentiation gives</p>\n\\[\\sum_{n=1}^{\\infty}n x^{n-1}=\\frac{1}{(1-x)^2}\n\\qquad (|x|&lt;1).\\]\n<p>Multiplying by \\(x\\) and substituting \\(x=1/2\\) gives</p>\n\\[\\sum_{n=1}^{\\infty}\\frac{n}{2^n}\n=\\frac{1/2}{(1-1/2)^2}=2.\\]",
+          "topicGroups": [
+            {
+              "label": "Main tools",
+              "topicIds": [
+                "pointwise-convergence",
+                "radius-of-convergence",
+                "differentiating-a-power-series"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pset9-5",
+          "number": 5,
+          "title": "A continuous function with vanishing polynomial moments",
+          "statement": "<p>Let \\(f:[0,1]\\to\\mathbb{R}\\) be continuous. Suppose that</p>\n\\[\\int_0^1 x^k f(x)\\,dx=0\n\\qquad\\text{for every integer } k\\geq 0.\\]\n<ol type=\"a\">\n<li><p>Prove that \\(\\displaystyle\\int_0^1 p(x)f(x)\\,dx=0\\) for every polynomial \\(p\\).</p></li>\n<li><p>Use the Weierstrass approximation theorem to prove that \\(f(x)=0\\) for every \\(x\\in[0,1]\\).</p></li>\n</ol>\n<p><strong>Hint for (b).</strong> Choose polynomials \\(p_n\\) converging uniformly to \\(f\\). Show that \\(p_nf\\to f^2\\) uniformly and consider \\(\\displaystyle\\int_0^1 f(x)^2\\,dx\\).</p>",
+          "solution": "<p><strong>(a)</strong> Write \\(p(x)=\\sum_{k=0}^{m}a_kx^k\\). By linearity of the integral and the hypothesis on each monomial,</p>\n\\[\\int_0^1 p(x)f(x)\\,dx\n=\\sum_{k=0}^{m}a_k\\int_0^1 x^k f(x)\\,dx=0.\\]\n<p><strong>(b)</strong> By the Weierstrass approximation theorem, choose polynomials \\(p_n\\) that converge uniformly to \\(f\\) on \\([0,1]\\). Since \\(|f|\\) is continuous on \\([0,1]\\), it has a finite maximum \\(M\\). For every \\(x\\in[0,1]\\),</p>\n\\[|p_n(x)f(x)-f(x)^2|\\leq M\\,|p_n(x)-f(x)|.\\]\n<p>The right-hand side tends to zero uniformly, so \\(p_n f\\to f^2\\) uniformly. Each \\(p_n f\\) is continuous. Passing the limit through the integral and using part (a) gives</p>\n\\[\\int_0^1 f(x)^2\\,dx=\\lim_{n\\to\\infty}\\int_0^1 p_n(x)f(x)\\,dx=0.\\]\n<p>If \\(f(c)\\neq0\\) at some \\(c\\in[0,1]\\), continuity of \\(f^2\\) gives a subinterval of \\([0,1]\\) of positive length on which \\(f(x)^2\\geq f(c)^2/2&gt;0\\). Since \\(f^2\\geq0\\) everywhere, its integral would be positive. Hence \\(f=0\\) on \\([0,1]\\).</p>",
+          "topicGroups": [
+            {
+              "label": "Part (a)",
+              "topicIds": [
+                "integral-linearity"
+              ]
+            },
+            {
+              "label": "Part (b)",
+              "topicIds": [
+                "weierstrass-approximation-theorem",
+                "extreme-value-theorem",
+                "interchanging-limits-and-integrals",
+                "continuity-at-a-point",
+                "integral-bounds"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceSha256": "432cafd83352dd89a873bd221c001ad99b3c23f4cc82c3230fc71f0dcf19fc77",
+      "solutionSourceSha256": "aa5c77a9ce918bf1b9e2bff9bcdf99f9a945a78beba8299be03e543d4f39bd4e"
     }
   ]
 };

@@ -362,6 +362,148 @@
           ],
           "solution": "<p>Let \\(F(x)=\\int_a^x f(t)\\,\\mathrm dt.\\) By part (2) of the FTOC, \\(F'=f\\) and \\(F(a)=0.\\) The product rule gives \\(\\bigl(F^2/2\\bigr)'=F F'=Ff.\\) By part (1) of the FTOC,</p>\n\\[\\int_a^b f(x)F(x)\\,\\mathrm dx\n=\\frac{F(b)^2-F(a)^2}{2}\n=\\frac12\\left(\\int_a^b f\\right)^2.\\]",
           "number": 19
+        },
+        {
+          "id": "review-direct-20",
+          "title": "Radius and endpoints",
+          "section": "Sequences of functions",
+          "tags": [
+            "Radius of convergence",
+            "Endpoint tests"
+          ],
+          "statement": "<p>Find the radius of convergence of</p>\n\\[\\sum_{n=1}^{\\infty}\\frac{(x-1)^n}{n\\,2^n}.\\]\n<p>Determine where the series converges absolutely, where it converges conditionally, and where it diverges.</p>",
+          "hint": "<p>Write the \\(n\\)th term as \\(q^n/n\\), where \\(q=(x-1)/2\\). Which numerical series do you get at \\(q=1\\) and \\(q=-1\\)?</p>",
+          "topicIds": [
+            "power-series",
+            "radius-of-convergence"
+          ],
+          "solution": "<p>The coefficient of \\((x-1)^n\\) is \\(a_n=1/(n2^n)\\). Since \\(n^{1/n}\\to1\\),</p>\n\\[|a_n|^{1/n}=\\frac{1}{2n^{1/n}}\\longrightarrow\\frac12.\\]\n<p>The radius is \\(2\\). Thus the series converges absolutely for \\(-1&lt;x&lt;3\\) and diverges for \\(|x-1|&gt;2\\).</p>\n<p>At \\(x=-1\\) the series is \\(\\sum_{n=1}^{\\infty}(-1)^n/n\\). It converges by the Alternating Series Test since \\(1/n\\) decreases to zero. Its absolute series is the divergent harmonic series, so convergence at \\(-1\\) is conditional. At \\(x=3\\) the series is the harmonic series itself and diverges.</p>\n<p>Hence convergence is absolute on \\((-1,3)\\), conditional at \\(-1\\), and fails on \\((-\\infty,-1)\\cup[3,\\infty)\\).</p>",
+          "number": 20
+        },
+        {
+          "id": "review-direct-21",
+          "title": "The geometric remainder",
+          "section": "Sequences of functions",
+          "tags": [
+            "Geometric series",
+            "Uniform convergence"
+          ],
+          "statement": "<p>Let \\(s_N(x)=1+x+\\cdots+x^N\\) and \\(s(x)=1/(1-x)\\) for \\(0\\le x&lt;1\\). Find an exact formula for \\(s(x)-s_N(x)\\). Use it to show that \\(s_N\\to s\\) uniformly on \\([0,r]\\) for every \\(0&lt;r&lt;1\\). Is the convergence uniform on \\([0,1)\\)?</p>",
+          "hint": "<p>Compute \\((1-x)s_N(x)\\). Bound the resulting remainder using \\(x\\le r\\), then hold \\(N\\) fixed and let \\(x\\to1^-\\).</p>",
+          "topicIds": [
+            "pointwise-convergence",
+            "uniform-convergence",
+            "uniform-convergence-of-powers"
+          ],
+          "solution": "<p>Since \\((1-x)s_N(x)=1-x^{N+1}\\), subtracting the finite sum from \\(s(x)\\) gives</p>\n\\[s(x)-s_N(x)=\\frac{x^{N+1}}{1-x}.\\]\n<p>Fix \\(0&lt;r&lt;1\\). For every \\(x\\in[0,r]\\),</p>\n\\[0\\le s(x)-s_N(x)\\le\\frac{r^{N+1}}{1-r}.\\]\n<p>The bound tends to zero independently of \\(x\\), so convergence is uniform on \\([0,r]\\).</p>\n<p>On \\([0,1)\\), for each fixed \\(N\\) the numerator of the remainder tends to \\(1\\) and its denominator tends to \\(0\\) from above as \\(x\\to1^-\\). Thus for every \\(N\\) there is an \\(x&lt;1\\) in the domain with \\(s(x)-s_N(x)\\ge1\\). No cutoff works for \\(\\epsilon=1\\) on \\([0,1)\\).</p>",
+          "number": 21
+        },
+        {
+          "id": "review-direct-22",
+          "title": "Two orders of taking limits",
+          "section": "Convergence of sequences of functions",
+          "tags": [
+            "Iterated limits",
+            "Continuity of uniform limits"
+          ],
+          "statement": "<p>Let \\(f_n(x)=1/(1+nx^2)\\) on \\([-1,1]\\). Compute</p>\n\\[\\lim_{x\\to0}\\lim_{n\\to\\infty}f_n(x)\n\\qquad\\text{and}\\qquad\n\\lim_{n\\to\\infty}\\lim_{x\\to0}f_n(x).\\]\n<p>Use continuity of uniform limits to decide whether \\(f_n\\) converges uniformly on \\([-1,1]\\).</p>",
+          "hint": "<p>For fixed \\(x\\ne0\\), what happens to \\(nx^2\\) as \\(n\\to\\infty\\)? Compare the resulting limit with \\(f_n(0)\\).</p>",
+          "topicIds": [
+            "interchanging-limits",
+            "pointwise-convergence",
+            "continuity-of-uniform-limits"
+          ],
+          "solution": "<p>For fixed \\(x\\ne0\\), \\(nx^2\\to\\infty\\), so \\(f_n(x)\\to0\\). At \\(x=0\\), \\(f_n(0)=1\\) for every \\(n\\). The pointwise limit \\(f\\) is zero off the origin and equals \\(1\\) there. Consequently</p>\n\\[\\lim_{x\\to0}\\lim_{n\\to\\infty}f_n(x)=\\lim_{x\\to0}f(x)=0.\\]\n<p>For fixed \\(n\\), continuity gives \\(\\lim_{x\\to0}f_n(x)=1\\). Thus</p>\n\\[\\lim_{n\\to\\infty}\\lim_{x\\to0}f_n(x)=\\lim_{n\\to\\infty}1=1.\\]\n<p>Every \\(f_n\\) is continuous on \\([-1,1]\\). Uniform convergence would make its pointwise limit \\(f\\) continuous, contradicting \\(\\lim_{x\\to0}f(x)=0\\ne f(0)\\).</p>",
+          "number": 22
+        },
+        {
+          "id": "review-direct-23",
+          "title": "A continuous spike",
+          "section": "Convergence of sequences of functions",
+          "tags": [
+            "Pointwise convergence",
+            "Limits and integrals"
+          ],
+          "statement": "<p>For \\(n\\ge2\\), the graph of \\(g_n\\) consists of line segments joining \\((0,0)\\), \\((1/n,n)\\), and \\((2/n,0)\\), followed by \\(g_n(x)=0\\) on \\([2/n,1]\\). Find the pointwise limit \\(g\\) on \\([0,1]\\). Compute \\(\\int_0^1 g_n(x)\\,dx\\) and compare its limit with \\(\\int_0^1 g(x)\\,dx\\).</p>",
+          "hint": "<p>Fix \\(x&gt;0\\) and consider where \\(2/n\\) lies for large \\(n\\). What are the base and height of the triangle under the graph?</p>",
+          "topicIds": [
+            "pointwise-convergence",
+            "interchanging-limits-and-integrals"
+          ],
+          "solution": "<p>At \\(x=0\\) every \\(g_n(0)\\) is zero. For any fixed \\(x&gt;0\\) in \\([0,1]\\), choose \\(N&gt;2/x\\). When \\(n\\ge N\\), \\(2/n&lt;x\\), so \\(g_n(x)=0\\). Thus \\(g(x)=0\\) on \\([0,1]\\).</p>\n<p>For each \\(n\\ge2\\) the integral is the area of a triangle of base \\(2/n\\) and height \\(n\\), giving</p>\n\\[\\int_0^1 g_n(x)\\,dx=\\frac12\\cdot\\frac{2}{n}\\cdot n=1.\\]\n<p>Therefore \\(\\lim_{n\\to\\infty}\\int_0^1 g_n(x)\\,dx=1\\), while \\(\\int_0^1 g(x)\\,dx=0\\).</p>",
+          "number": 23
+        },
+        {
+          "id": "review-direct-24",
+          "title": "Differentiating a limit",
+          "section": "Power series and polynomial approximation",
+          "tags": [
+            "Differentiating a limit",
+            "Uniform convergence"
+          ],
+          "statement": "<p>For \\(p=1\\) and \\(p=2\\), let \\(f_{n,p}(x)=\\sin(nx)/n^p\\) on \\([-1,1]\\). Both sequences converge uniformly to zero. For which \\(p\\) do the derivatives \\(f_{n,p}'\\) also converge uniformly to zero? Justify each answer.</p>",
+          "hint": "<p>Differentiate using the chain rule. Compare a bound for the derivative on the whole interval with its value at \\(x=0\\).</p>",
+          "topicIds": [
+            "differentiating-a-limit",
+            "uniform-convergence",
+            "chain-rule",
+            "trigonometric-facts"
+          ],
+          "solution": "<p>The chain rule gives \\(f_{n,p}'(x)=n^{1-p}\\cos(nx)\\). For \\(p=2\\) and every \\(x\\in[-1,1]\\),</p>\n\\[|f_{n,2}'(x)|=\\frac{|\\cos(nx)|}{n}\\le\\frac1n.\\]\n<p>This bound tends to zero, so the derivatives converge uniformly to zero. For \\(p=1\\), we have \\(f_{n,1}'(0)=\\cos(0)=1\\) for every \\(n\\). The derivatives fail to converge to zero even at \\(0\\), so uniform convergence to zero fails for \\(p=1\\).</p>",
+          "number": 24
+        },
+        {
+          "id": "review-direct-25",
+          "title": "Convergence from one point",
+          "section": "Power series and polynomial approximation",
+          "tags": [
+            "Power series",
+            "Weierstrass M-test"
+          ],
+          "statement": "<p>Suppose the numerical series \\(\\sum_{n=0}^{\\infty}a_n2^n\\) converges. Fix \\(0&lt;r&lt;2\\). Prove that \\(\\sum_{n=0}^{\\infty}a_nx^n\\) converges uniformly on \\([-r,r]\\).</p>",
+          "hint": "<p>What does the hypothesis tell you about the sequence \\(\\{a_n2^n\\}\\)?</p>",
+          "topicIds": [
+            "weierstrass-m-test",
+            "uniform-convergence-of-power-series",
+            "sequence-limit-facts"
+          ],
+          "solution": "<p>The terms of a convergent numerical series tend to zero. Thus \\(a_n2^n\\to0\\), so there is a constant \\(C&gt;0\\) with \\(|a_n2^n|\\le C\\) for every \\(n\\). Fix \\(0&lt;r&lt;2\\). For every \\(x\\in[-r,r]\\),</p>\n\\[|a_nx^n|=|a_n2^n|\\left|\\frac{x}{2}\\right|^n\\le C\\left(\\frac r2\\right)^n.\\]\n<p>The bounding series is geometric with ratio \\(r/2&lt;1\\), and the bound is independent of \\(x\\). The Weierstrass M-test gives uniform convergence on \\([-r,r]\\).</p>",
+          "number": 25
+        },
+        {
+          "id": "review-direct-26",
+          "title": "Integrating the geometric series",
+          "section": "Power series and polynomial approximation",
+          "tags": [
+            "Term-by-term integration",
+            "Geometric series"
+          ],
+          "statement": "<p>Use term-by-term integration of the geometric series on \\([0,1/2]\\) to evaluate</p>\n\\[\\sum_{n=1}^{\\infty}\\frac{1}{n\\,2^n}.\\]\n<p>Justify the interchange of the sum and the integral.</p>",
+          "hint": "<p>Which power of \\(x\\) has integral \\(1/(n\\,2^n)\\) on \\([0,1/2]\\)? Sum these powers before integrating.</p>",
+          "topicIds": [
+            "integrating-a-power-series",
+            "uniform-convergence-of-power-series",
+            "ftoc-part-1"
+          ],
+          "solution": "<p>The geometric series \\(\\sum_{k=0}^{\\infty}x^k\\) has radius \\(1\\) and sum \\(1/(1-x)\\). Its partial sums converge uniformly on \\([0,1/2]\\), a closed interval inside the radius. The terms are continuous, so term-by-term integration gives</p>\n\\[\\begin{aligned}\n\\int_0^{1/2}\\frac{dx}{1-x}\n&amp;=\\sum_{k=0}^{\\infty}\\int_0^{1/2}x^k\\,dx\\\\\n&amp;=\\sum_{k=0}^{\\infty}\\frac{(1/2)^{k+1}}{k+1}\n=\\sum_{n=1}^{\\infty}\\frac{1}{n\\,2^n}.\n\\end{aligned}\\]\n<p>Evaluating the integral as \\(\\bigl[-\\log(1-x)\\bigr]_0^{1/2}\\) gives \\(\\log 2\\).</p>",
+          "number": 26
+        },
+        {
+          "id": "review-direct-27",
+          "title": "Recovering coefficients at a center",
+          "section": "Power series and polynomial approximation",
+          "tags": [
+            "Power series coefficients",
+            "Higher derivatives"
+          ],
+          "statement": "<p>Suppose \\(f(x)=\\sum_{k=0}^{\\infty}a_k(x-1)^k\\) on an open interval containing \\(1\\). Assume \\(f(1)=3\\) and \\(f'(x)=2f(x)\\) throughout that interval. Use the derivatives of \\(f\\) at \\(1\\) to determine \\(a_k\\) for every \\(k\\ge0\\).</p>",
+          "hint": "<p>Differentiate \\(f'=2f\\) a few times. How does \\(f^{(k)}(1)\\) determine the coefficient of \\((x-1)^k\\)?</p>",
+          "topicIds": [
+            "recovering-power-series-coefficients",
+            "higher-derivatives"
+          ],
+          "solution": "<p>We have \\(f^{(0)}=f\\). If \\(f^{(k)}=2^k f\\), differentiating gives \\(f^{(k+1)}=2^k f'=2^{k+1}f\\). By induction \\(f^{(k)}(1)=2^k f(1)=3\\cdot2^k\\) for every \\(k\\ge0\\).</p>\n<p>Recovering the coefficients at the center \\(1\\) gives</p>\n\\[a_k=\\frac{f^{(k)}(1)}{k!}=\\frac{3\\cdot2^k}{k!}\\qquad(k\\ge0).\\]",
+          "number": 27
         }
       ]
     }

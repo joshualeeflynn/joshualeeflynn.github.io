@@ -51,9 +51,24 @@
       "number": "09"
     },
     {
+      "id": "sequences-of-functions",
+      "label": "Sequences of functions",
+      "number": "10"
+    },
+    {
+      "id": "convergence-of-sequences-of-functions",
+      "label": "Convergence of sequences of functions",
+      "number": "11"
+    },
+    {
+      "id": "power-series-and-polynomial-approximation",
+      "label": "Power series and polynomial approximation",
+      "number": "12"
+    },
+    {
       "id": "prerequisite-review",
       "label": "Prerequisite review",
-      "number": "10"
+      "number": "13"
     }
   ],
   "nodes": [
@@ -1169,6 +1184,428 @@
         }
       ],
       "group": "ftoc"
+    },
+    {
+      "id": "sequence-of-functions",
+      "title": "Sequences of functions",
+      "kind": "definition",
+      "statement": "Let \\(S\\) and \\(T\\) be sets. A sequence of functions from \\(S\\) to \\(T\\) assigns a function to each positive integer,\n\\[\nk\\longmapsto (f_k:S\\to T),\\qquad k\\in\\mathbb N.\n\\]\nWe write \\(\\{f_k\\}\\) or \\(\\{f_k\\}_{k=1}^{\\infty}\\). Fixing \\(k\\) selects the function \\(x\\mapsto f_k(x)\\). Fixing \\(x\\in S\\) gives the sequence of values \\(f_1(x),f_2(x),\\ldots\\) in \\(T\\).",
+      "idea": "When \\(T=\\mathbb R\\), fixing an input lets us ask whether a sequence of real numbers converges. One use is to approximate a function by simpler functions, such as polynomials. Another is to construct approximate solutions to a problem and show that their limit solves it.",
+      "dependencies": [],
+      "group": "sequences-of-functions"
+    },
+    {
+      "id": "power-series",
+      "title": "Power series",
+      "kind": "definition",
+      "statement": "A power series with center \\(x_0\\in\\mathbb R\\) and real coefficients \\(a_0,a_1,\\ldots\\) is an expression of the form\n\\[\\sum_{m=0}^{\\infty}a_m(x-x_0)^m.\\]\nIts \\(k\\)th partial sum is the polynomial \\(f_k(x)=\\sum_{m=0}^{k}a_m(x-x_0)^m\\), for \\(k\\geq0\\).",
+      "idea": "For each fixed \\(x\\), convergence means that the numerical sequence \\(f_k(x)\\) has a finite limit. The coefficients and the choice of \\(x\\) determine whether it does. For a Taylor series there is a further question. Where does its sum equal the original function?",
+      "dependencies": [
+        {
+          "id": "sequence-of-functions",
+          "kind": "definition",
+          "why": "Varying \\(k\\) gives a sequence of polynomial functions. Evaluating the polynomials at one \\(x\\) gives the partial sums of a numerical series."
+        }
+      ],
+      "group": "sequences-of-functions"
+    },
+    {
+      "id": "radius-of-convergence",
+      "title": "Radius of convergence",
+      "kind": "theorem",
+      "statement": "Suppose the finite limit \\(R=\\lim_{m\\to\\infty}|a_m|^{1/m}\\) exists. Define\n\\[\\rho=\\begin{cases}1/R,&amp; R&gt;0,\\\\ \\infty,&amp; R=0.\\end{cases}\\]\nThe power series \\(\\sum_{m=0}^{\\infty}a_m(x-x_0)^m\\) converges absolutely for \\(|x-x_0|&lt;\\rho\\) and diverges for \\(|x-x_0|&gt;\\rho\\). We call \\(\\rho\\) the radius of convergence and \\((x_0-\\rho,x_0+\\rho)\\) the open interval of convergence.",
+      "idea": "At a fixed \\(x\\), the Root Test compares \\(R|x-x_0|\\) with \\(1\\). This explains why the distance from the center determines what happens on each side of it.",
+      "proof": "<p>For \\(m\\geq1\\),</p>\n\\[\\bigl|a_m(x-x_0)^m\\bigr|^{1/m}\n=|a_m|^{1/m}|x-x_0|\\longrightarrow R|x-x_0|.\\]\n<p>If \\(R&gt;0\\), this limit is less than \\(1\\) inside \\(|x-x_0|&lt;1/R\\) and greater than \\(1\\) outside. The Root Test gives absolute convergence in the first case and divergence in the second. If \\(R=0\\), the root limit is zero for every real \\(x\\), so the series converges absolutely everywhere.</p>",
+      "caution": "At either finite endpoint \\(x=x_0\\pm\\rho\\), the root limit is \\(1\\). Check the two endpoint series separately.",
+      "dependencies": [
+        {
+          "id": "power-series",
+          "kind": "definition",
+          "why": "The \\(m\\)th term at the chosen point is \\(a_m(x-x_0)^m\\)."
+        },
+        {
+          "id": "sequence-limit-facts",
+          "kind": "proof",
+          "why": "The constant factor \\(|x-x_0|\\) can be taken outside the coefficient root limit."
+        }
+      ],
+      "group": "sequences-of-functions"
+    },
+    {
+      "id": "power-series-as-limits",
+      "title": "A power series as a limit of functions",
+      "kind": "definition",
+      "statement": "<p>Let a power series have center \\(x_0\\), positive radius \\(\\rho\\), and open interval of convergence \\(I=(x_0-\\rho,x_0+\\rho)\\). Its polynomial partial sums define a function on \\(I\\) by</p>\n\\[f(x)=\\lim_{k\\to\\infty}f_k(x),\\qquad f_k(x)=\\sum_{m=0}^{k}a_m(x-x_0)^m.\\]\n<p>More generally, let \\(I\\) be an open interval and \\(x_0\\in I\\). A function \\(f:I\\to\\mathbb R\\) is <strong>real analytic at \\(x_0\\)</strong> if there are real coefficients \\(a_m\\) and an open interval \\(J\\subseteq I\\) containing \\(x_0\\) such that \\(f(x)=\\sum_{m=0}^{\\infty}a_m(x-x_0)^m\\) for every \\(x\\in J\\). It is real analytic on \\(I\\) if this holds at every point of \\(I\\).</p>",
+      "idea": "Absolute convergence at each \\(x\\in I\\) gives a value for the sum function there. To prove a given function is analytic at a center, one needs an expansion that agrees with the function on a whole neighborhood of that center.",
+      "caution": "Let \\(f(0)=0\\) and \\(f(x)=e^{-1/x^2}\\) for \\(x\\ne0\\). This function is infinitely differentiable and \\(f^{(m)}(0)=0\\) for every \\(m\\geq0\\). The coefficient formula \\(a_m=f^{(m)}(0)/m!\\) would force every coefficient of an expansion at zero to vanish. Its sum would be zero, whereas \\(f(x)&gt;0\\) for every \\(x\\ne0\\). Thus \\(f\\) is not real analytic at zero.",
+      "dependencies": [
+        {
+          "id": "power-series",
+          "kind": "definition",
+          "why": "The approximating functions \\(f_k\\) are the finite partial sums of the series."
+        },
+        {
+          "id": "radius-of-convergence",
+          "kind": "definition",
+          "why": "The open interval specifies where the series converges absolutely and defines its sum."
+        }
+      ],
+      "group": "sequences-of-functions"
+    },
+    {
+      "id": "pointwise-convergence",
+      "title": "Pointwise convergence",
+      "kind": "definition",
+      "statement": "Let \\(f_n,f:S\\to\\mathbb R\\). We say \\(f_n\\) converges pointwise to \\(f\\) on \\(S\\) if \\(\\lim_{n\\to\\infty}f_n(x)=f(x)\\) for every \\(x\\in S\\). Equivalently, for each \\(x\\in S\\) and each \\(\\epsilon&gt;0\\), there exists \\(M\\in\\mathbb N\\) such that\n\\[n\\geq M\\implies |f_n(x)-f(x)|&lt;\\epsilon.\\]\nThe cutoff \\(M\\) may depend on both \\(x\\) and \\(\\epsilon\\).",
+      "idea": "<p>Fix the input first and compute an ordinary sequence limit, as for the polynomial partial sums of a power series. We can then ask whether continuity or differentiability passes to the limit, and whether the derivatives or integrals converge to those of the limit function.</p>\n<ol>\n<li>On \\([0,1]\\), \\(x^n\\to0\\) for \\(0\\leq x&lt;1\\), while \\(1^n=1\\) for every \\(n\\). Each power is continuous. The limit is discontinuous at \\(1\\) because its left-hand limit is \\(0\\) and its value there is \\(1\\).</li>\n<li>For \\(-1&lt;x&lt;1\\), the geometric partial sums satisfy\n\\[\\sum_{m=0}^{n}x^m=\\frac{1-x^{n+1}}{1-x}\\longrightarrow\\frac{1}{1-x}.\\]\nThe limit grows without bound as \\(x\\to1^-\\).</li>\n<li>On \\([0,1]\\), let \\(f_n\\) equal \\(2n\\) on \\([1/(2n),1/n]\\) and zero elsewhere. At \\(x=0\\) all values vanish. For any \\(x&gt;0\\), choose \\(M\\) with \\(1/M&lt;x\\). Then \\(n\\geq M\\) gives \\(1/n&lt;x\\), hence \\(f_n(x)=0\\). These discontinuous step functions have the continuous pointwise limit zero.</li>\n</ol>",
+      "dependencies": [
+        {
+          "id": "sequence-of-functions",
+          "kind": "definition",
+          "why": "Fixing \\(x\\) turns the functions \\(f_n\\) into the numerical sequence \\(\\{f_n(x)\\}\\)."
+        },
+        {
+          "id": "sequence-limit-facts",
+          "kind": "definition",
+          "why": "The condition at each fixed \\(x\\) is the definition of convergence for a sequence of real numbers."
+        }
+      ],
+      "group": "convergence-of-sequences-of-functions"
+    },
+    {
+      "id": "uniform-convergence",
+      "title": "Uniform convergence",
+      "kind": "definition",
+      "statement": "Let \\(f_n,f:S\\to\\mathbb R\\). We say \\(f_n\\) converges uniformly to \\(f\\) on \\(S\\) if for each \\(\\epsilon&gt;0\\) there exists \\(M\\in\\mathbb N\\) such that\n\\[n\\geq M\\implies |f_n(x)-f(x)|&lt;\\epsilon\\quad\\text{for every }x\\in S.\\]\nOne cutoff must work throughout \\(S\\).",
+      "negation": "Uniform convergence to \\(f\\) fails if and only if there exists \\(\\epsilon_0&gt;0\\) such that for every \\(M\\in\\mathbb N\\) there are \\(n\\geq M\\) and \\(x\\in S\\) with\n\\[|f_n(x)-f(x)|\\geq\\epsilon_0.\\]",
+      "idea": "<p>For \\(f_n(x)=x^n\\) on \\([0,1/2]\\), the largest value is \\(2^{-n}\\) at \\(x=1/2\\). Choose \\(M\\) with \\(2^{-M}&lt;\\epsilon\\). For every \\(n\\geq M\\) and every \\(x\\) in the interval,</p>\n\\[0\\leq x^n\\leq 2^{-n}\\leq 2^{-M}&lt;\\epsilon.\\]\n<img class=\"lecture-figure\" src=\"figures/lecture23-uniform-powers-band.svg\" alt=\"Graphs of x, x squared, and x cubed on [0, 1/2]. At the right endpoint the square reaches the boundary of the shaded band at 1/4. The cube reaches 1/8 and stays inside the band throughout the interval.\">\n<p>For \\(\\epsilon=1/4\\), the square touches the edge of the band. The cube and every higher power lie strictly inside it, so \\(M=3\\) works.</p>",
+      "dependencies": [
+        {
+          "id": "pointwise-convergence",
+          "kind": "definition",
+          "why": "The error is still \\(|f_n(x)-f(x)|\\). Requiring the same \\(M\\) for every \\(x\\) changes the order of the quantifiers."
+        }
+      ],
+      "group": "convergence-of-sequences-of-functions"
+    },
+    {
+      "id": "uniform-implies-pointwise",
+      "title": "Uniform convergence implies pointwise convergence",
+      "kind": "theorem",
+      "statement": "Let \\(f_n,f:S\\to\\mathbb R\\). If \\(f_n\\to f\\) uniformly on \\(S\\), then \\(f_n\\to f\\) pointwise on \\(S\\).",
+      "idea": "Apply the estimate for the entire domain to one fixed input.",
+      "proof": "Fix \\(c\\in S\\) and \\(\\epsilon&gt;0\\). Uniform convergence gives \\(M\\) such that for every \\(n\\geq M\\) and every \\(x\\in S\\), \\(|f_n(x)-f(x)|&lt;\\epsilon\\). Taking \\(x=c\\) gives \\(|f_n(c)-f(c)|&lt;\\epsilon\\) for every \\(n\\geq M\\). Hence \\(f_n(c)\\to f(c)\\). This holds at each \\(c\\in S\\).",
+      "dependencies": [
+        {
+          "id": "uniform-convergence",
+          "kind": "proof",
+          "why": "The uniform cutoff already controls the error at the chosen \\(c\\)."
+        },
+        {
+          "id": "pointwise-convergence",
+          "kind": "definition",
+          "why": "Convergence of \\(f_n(c)\\) to \\(f(c)\\) at every \\(c\\) is the conclusion."
+        }
+      ],
+      "group": "convergence-of-sequences-of-functions"
+    },
+    {
+      "id": "uniform-convergence-of-powers",
+      "title": "Uniform convergence of powers",
+      "kind": "theorem",
+      "statement": "On \\([0,1]\\), the powers \\(f_n(x)=x^n\\) converge pointwise to\n\\[f(x)=\\begin{cases}0,&amp;0\\leq x&lt;1,\\\\1,&amp;x=1.\\end{cases}\\]\nFor each \\(0&lt;b&lt;1\\), the convergence is uniform on \\([0,b]\\). It fails to be uniform on \\([0,1]\\).",
+      "idea": "On \\([0,b]\\), the endpoint bound \\(b^n\\) tends to zero. On \\([0,1]\\), for each index \\(M\\) we can choose a point just below \\(1\\) where the \\(M\\)th power still equals \\(1/2\\).",
+      "proof": "<p>For \\(0&lt;b&lt;1\\) and \\(\\epsilon&gt;0\\), choose \\(M\\) with \\(b^M&lt;\\epsilon\\). Then for every \\(n\\geq M\\) and \\(x\\in[0,b]\\),</p>\n\\[|x^n-f(x)|=x^n\\leq b^n\\leq b^M&lt;\\epsilon.\\]\n<p>On \\([0,1]\\), fix \\(\\epsilon_0=1/4\\). Given any \\(M\\in\\mathbb N\\), take \\(n=M\\) and \\(x=(1/2)^{1/M}\\). Since \\(0&lt;x&lt;1\\), \\(f(x)=0\\), yet</p>\n\\[|x^M-f(x)|=\\tfrac12&gt;\\epsilon_0.\\]\n<p>This satisfies the negation of uniform convergence for every proposed cutoff.</p>",
+      "dependencies": [
+        {
+          "id": "pointwise-convergence",
+          "kind": "definition",
+          "why": "Evaluating each fixed \\(x\\) gives the stated limit, including the exceptional value at \\(1\\)."
+        },
+        {
+          "id": "uniform-convergence",
+          "kind": "proof",
+          "why": "The endpoint bound supplies a uniform cutoff on \\([0,b]\\). The points \\((1/2)^{1/M}\\) witness the negation on \\([0,1]\\)."
+        }
+      ],
+      "group": "convergence-of-sequences-of-functions"
+    },
+    {
+      "id": "interchanging-limits",
+      "title": "Interchanging limits",
+      "kind": "example",
+      "statement": "Compute the two iterated limits of \\(a_{n,k}=n/(n+k)\\) as \\(n,k\\to\\infty\\). Then compute the two orders of taking \\(n\\to\\infty\\) and \\(x\\to1^-\\) in \\(x^n\\).",
+      "idea": "In each inner limit, hold the other variable fixed. The resulting function or sequence is the input to the outer limit.",
+      "proof": "<p>At fixed \\(n\\), \\(n/(n+k)\\to0\\) as \\(k\\to\\infty\\). At fixed \\(k\\), \\(1/(1+k/n)\\to1\\) as \\(n\\to\\infty\\). Thus</p>\n\\[\\lim_{n\\to\\infty}\\lim_{k\\to\\infty}a_{n,k}=0,\\qquad\n\\lim_{k\\to\\infty}\\lim_{n\\to\\infty}a_{n,k}=1.\\]\n<p>For \\(0\\leq x&lt;1\\), \\(x^n\\to0\\) as \\(n\\to\\infty\\). For each fixed \\(n\\), \\(x^n\\to1\\) as \\(x\\to1^-\\). Hence</p>\n\\[\\lim_{x\\to1^-}\\lim_{n\\to\\infty}x^n=0,\\qquad\n\\lim_{n\\to\\infty}\\lim_{x\\to1^-}x^n=1.\\]\n<p>The first value is the left-hand limit of the pointwise limit \\(f\\) at \\(1\\). The second is \\(f(1)\\). The discrepancy is precisely the failure of continuity there.</p>",
+      "dependencies": [
+        {
+          "id": "pointwise-convergence",
+          "kind": "proof",
+          "why": "Taking \\(n\\to\\infty\\) at fixed \\(x\\) gives the pointwise limit of the powers."
+        },
+        {
+          "id": "continuity-at-a-point",
+          "kind": "definition",
+          "why": "At the endpoint, continuity compares the left-hand limit with the value at \\(1\\)."
+        }
+      ],
+      "group": "convergence-of-sequences-of-functions"
+    },
+    {
+      "id": "continuity-of-uniform-limits",
+      "title": "Continuity of uniform limits",
+      "kind": "theorem",
+      "statement": "Let \\(S\\subseteq\\mathbb R\\). If \\(f_n\\) is continuous on \\(S\\) for each \\(n\\) and \\(f_n\\to f\\) uniformly on \\(S\\), then \\(f\\) is continuous on \\(S\\).",
+      "idea": "Choose one continuous \\(f_M\\) that approximates \\(f\\) within \\(\\epsilon/3\\) everywhere. It can then be used at both \\(x\\) and \\(c\\).",
+      "proof": "<p>Fix \\(c\\in S\\) and \\(\\epsilon&gt;0\\). Uniform convergence gives \\(M\\) with \\(|f_M(y)-f(y)|&lt;\\epsilon/3\\) for every \\(y\\in S\\). For this \\(M\\), continuity of \\(f_M\\) at \\(c\\) supplies \\(\\delta&gt;0\\) such that \\(|x-c|&lt;\\delta\\) and \\(x\\in S\\) imply \\(|f_M(x)-f_M(c)|&lt;\\epsilon/3\\).</p>\n<p>For these \\(x\\), the triangle inequality gives</p>\n\\[\\begin{aligned}\n|f(x)-f(c)|&amp;\\leq |f(x)-f_M(x)|+|f_M(x)-f_M(c)|\\\\\n&amp;\\quad+|f_M(c)-f(c)|\\\\\n&amp;&lt;\\epsilon/3+\\epsilon/3+\\epsilon/3=\\epsilon.\n\\end{aligned}\\]\n<p>This proves continuity at every \\(c\\in S\\).</p>",
+      "dependencies": [
+        {
+          "id": "uniform-convergence",
+          "kind": "proof",
+          "why": "A single index \\(M\\) controls both errors between \\(f_M\\) and \\(f\\)."
+        },
+        {
+          "id": "continuity-at-a-point",
+          "kind": "proof",
+          "why": "Once \\(M\\) is fixed, continuity of \\(f_M\\) controls the middle term."
+        },
+        {
+          "id": "absolute-value-inequalities",
+          "kind": "proof",
+          "why": "The triangle inequality splits the difference into three errors."
+        }
+      ],
+      "group": "convergence-of-sequences-of-functions"
+    },
+    {
+      "id": "interchanging-limits-and-integrals",
+      "title": "Interchanging limits and integrals",
+      "kind": "theorem",
+      "statement": "Let \\(a&lt;b\\) and \\(f_n\\in C([a,b])\\) for every \\(n\\). If \\(f_n\\to f\\) uniformly on \\([a,b]\\), then \\(f\\) is continuous and\n\\[\\lim_{n\\to\\infty}\\int_a^b f_n=\\int_a^b f.\\]",
+      "idea": "An error of at most \\(\\eta\\) in the integrand produces an error of at most \\((b-a)\\eta\\) in the integral.",
+      "proof": "<p>Continuity of the uniform limit ensures the integral of \\(f\\) exists. Given \\(\\epsilon&gt;0\\), take \\(\\eta=\\epsilon/(2(b-a))\\). Uniform convergence gives \\(M\\) such that for every \\(n\\geq M\\), \\(|f_n(x)-f(x)|&lt;\\eta\\) throughout \\([a,b]\\). For those \\(n\\),</p>\n\\[\\left|\\int_a^b f_n-\\int_a^b f\\right|\n\\leq\\int_a^b|f_n-f|\\leq(b-a)\\eta=\\epsilon/2&lt;\\epsilon.\\]",
+      "caution": "The step functions that equal \\(2n\\) on \\([1/(2n),1/n]\\) and zero elsewhere on \\([0,1]\\) converge pointwise to zero. Each is Riemann integrable, and each integral is \\(2n(1/n-1/(2n))=1\\). Thus their integrals tend to \\(1\\), while the integral of their pointwise limit is \\(0\\).",
+      "dependencies": [
+        {
+          "id": "continuity-of-uniform-limits",
+          "kind": "proof",
+          "why": "Continuity of \\(f\\) ensures it is Riemann integrable on \\([a,b]\\)."
+        },
+        {
+          "id": "uniform-convergence",
+          "kind": "proof",
+          "why": "One cutoff bounds \\(|f_n-f|\\) on the full interval of integration."
+        },
+        {
+          "id": "integral-linearity",
+          "kind": "proof",
+          "why": "Subtracting the two integrals gives the integral of \\(f_n-f\\)."
+        },
+        {
+          "id": "integral-triangle-inequality",
+          "kind": "proof",
+          "why": "The absolute error is bounded by the integral of \\(|f_n-f|\\)."
+        },
+        {
+          "id": "integral-bounds",
+          "kind": "proof",
+          "why": "The constant bound \\(\\eta\\) yields the factor \\((b-a)\\eta\\)."
+        }
+      ],
+      "group": "convergence-of-sequences-of-functions"
+    },
+    {
+      "id": "weierstrass-m-test",
+      "title": "The Weierstrass M-test",
+      "kind": "theorem",
+      "statement": "Let \\(f_j:S\\to\\mathbb R\\). Suppose there are numbers \\(M_j\\geq0\\) with \\(|f_j(x)|\\leq M_j\\) for every \\(j\\) and every \\(x\\in S\\), and \\(\\sum_{j=1}^{\\infty}M_j&lt;\\infty\\). Then \\(\\sum_{j=1}^{\\infty}f_j(x)\\) converges absolutely at every \\(x\\in S\\), and its partial sums converge uniformly on \\(S\\) to its sum function \\(f\\).",
+      "idea": "Choose a convergent numerical series that bounds the terms throughout the domain. Its tail bounds the error of every partial sum at once.",
+      "proof": "<p>At each fixed \\(x\\), the Comparison Test gives \\(\\sum_{j=1}^{\\infty}|f_j(x)|&lt;\\infty\\). This defines the sum \\(f(x)\\). Write \\(s_n(x)=\\sum_{j=1}^n f_j(x)\\). Given \\(\\epsilon&gt;0\\), choose \\(N\\) such that \\(\\sum_{j=n+1}^{\\infty}M_j&lt;\\epsilon\\) for all \\(n\\geq N\\). For such \\(n\\) and every \\(x\\in S\\),</p>\n\\[\\begin{aligned}\n|f(x)-s_n(x)|&amp;=\\left|\\sum_{j=n+1}^{\\infty}f_j(x)\\right|\\\\\n&amp;\\leq\\sum_{j=n+1}^{\\infty}|f_j(x)|\n\\leq\\sum_{j=n+1}^{\\infty}M_j&lt;\\epsilon.\n\\end{aligned}\\]\n<p>The cutoff is independent of \\(x\\), so \\(s_n\\to f\\) uniformly on \\(S\\).</p>",
+      "dependencies": [
+        {
+          "id": "pointwise-convergence",
+          "kind": "definition",
+          "why": "The pointwise sum is defined by the limit of the numerical partial sums at each \\(x\\)."
+        },
+        {
+          "id": "uniform-convergence",
+          "kind": "proof",
+          "why": "A numerical tail supplies one cutoff for every \\(x\\), as required for uniform convergence."
+        }
+      ],
+      "group": "convergence-of-sequences-of-functions"
+    },
+    {
+      "id": "differentiating-a-limit",
+      "title": "Differentiating a limit",
+      "kind": "theorem",
+      "statement": "Let \\(a&lt;b\\) and let \\(f_n\\) be continuously differentiable on \\([a,b]\\) for every \\(n\\). Suppose \\(f_n\\to f\\) pointwise and \\(f_n'\\to g\\) uniformly on \\([a,b]\\). Then \\(f\\) is continuously differentiable on \\([a,b]\\) and \\(f'=g\\). Derivatives at the endpoints are one-sided.",
+      "idea": "Express \\(f_n(x)-f_n(a)\\) as the integral of \\(f_n'\\). Uniform convergence of the derivatives lets us pass to the limit in this integral. The Fundamental Theorem of Calculus then recovers the derivative of \\(f\\).",
+      "proof": "<p>Each \\(f_n'\\) is continuous, so its uniform limit \\(g\\) is continuous. Fix \\(a&lt;x\\leq b\\). Part (1) of the FTOC gives</p>\n\\[f_n(x)-f_n(a)=\\int_a^x f_n'(t)\\,\\mathrm{d}t.\\]\n<p>On the left, pointwise convergence at \\(x\\) and \\(a\\) gives \\(f(x)-f(a)\\). On the right, \\(f_n'\\to g\\) uniformly on \\([a,x]\\), so the integrals converge to \\(\\int_a^x g\\). Hence</p>\n\\[f(x)=f(a)+\\int_a^x g(t)\\,\\mathrm{d}t.\\]\n<p>This identity also holds at \\(x=a\\). Part (2) of the FTOC gives \\(f'=g\\), and \\(g\\) is continuous.</p>",
+      "caution": "On \\([0,1]\\), let \\(f_n(x)=x^{n+1}/(n+1)\\). The bound \\(|f_n(x)|\\leq1/(n+1)\\) gives uniform convergence to \\(f=0\\). Yet \\(f_n'(x)=x^n\\), so \\(f_n'(1)=1\\) for every \\(n\\), while \\(f'(1)=0\\).",
+      "dependencies": [
+        {
+          "id": "pointwise-convergence",
+          "kind": "proof",
+          "why": "It gives the limits of \\(f_n(a)\\) and \\(f_n(x)\\)."
+        },
+        {
+          "id": "continuity-of-uniform-limits",
+          "kind": "proof",
+          "why": "The continuous derivatives have a continuous uniform limit \\(g\\)."
+        },
+        {
+          "id": "ftoc-part-1",
+          "kind": "proof",
+          "why": "It expresses the change in \\(f_n\\) on \\([a,x]\\) as the integral of its derivative."
+        },
+        {
+          "id": "interchanging-limits-and-integrals",
+          "kind": "proof",
+          "why": "Uniform convergence of the derivatives on \\([a,x]\\) allows the limit inside their integral."
+        },
+        {
+          "id": "ftoc-part-2",
+          "kind": "proof",
+          "why": "It differentiates the variable-upper-limit integral of \\(g\\)."
+        }
+      ],
+      "group": "power-series-and-polynomial-approximation"
+    },
+    {
+      "id": "uniform-convergence-of-power-series",
+      "title": "Uniform convergence of power series",
+      "kind": "theorem",
+      "statement": "Suppose \\(\\sum_{m=0}^{\\infty}a_m(x-x_0)^m\\) has positive radius of convergence \\(\\rho\\) and sum \\(f\\) on \\(I=(x_0-\\rho,x_0+\\rho)\\). For every \\(0&lt;r&lt;\\rho\\), the polynomial partial sums converge uniformly to \\(f\\) on \\([x_0-r,x_0+r]\\). In particular, \\(f\\) is continuous on \\(I\\).",
+      "idea": "Evaluate the series at \\(x_0+r\\). Absolute convergence there gives the numerical series needed for the M-test on the whole smaller interval.",
+      "proof": "<p>Fix \\(0&lt;r&lt;\\rho\\). At \\(x=x_0+r\\), the series becomes \\(\\sum_{m=0}^{\\infty}a_m r^m\\). This point is inside the radius of convergence, so \\(\\sum_{m=0}^{\\infty}|a_m|r^m&lt;\\infty\\). For every \\(x\\in[x_0-r,x_0+r]\\),</p>\n\\[|a_m(x-x_0)^m|\\leq |a_m|r^m.\\]\n<p>The M-test gives uniform convergence on this closed interval. The partial sums are continuous polynomials, hence their uniform limit is continuous there. Every point of \\(I\\) is interior to one such interval, so \\(f\\) is continuous on \\(I\\).</p>",
+      "dependencies": [
+        {
+          "id": "power-series-as-limits",
+          "kind": "definition",
+          "why": "The sum function \\(f\\) is the limit of the polynomial partial sums inside the radius of convergence."
+        },
+        {
+          "id": "weierstrass-m-test",
+          "kind": "proof",
+          "why": "The summable bounds \\(|a_m|r^m\\) apply to every point of the smaller closed interval."
+        },
+        {
+          "id": "continuity-of-uniform-limits",
+          "kind": "proof",
+          "why": "Uniform convergence on each smaller interval transfers continuity from the polynomials to their sum."
+        }
+      ],
+      "group": "power-series-and-polynomial-approximation"
+    },
+    {
+      "id": "differentiating-a-power-series",
+      "title": "Differentiating a power series",
+      "kind": "theorem",
+      "statement": "Let \\(f\\) be the sum of \\(\\sum_{m=0}^{\\infty}a_m(x-x_0)^m\\) with radius \\(\\rho\\in(0,\\infty]\\). Then \\(f\\) is differentiable at every \\(x\\in I=(x_0-\\rho,x_0+\\rho)\\), with\n\\[f'(x)=\\sum_{m=1}^{\\infty}m a_m(x-x_0)^{m-1}.\\]",
+      "idea": "On a closed interval inside \\(I\\), apply the M-test to the derivatives of the polynomial partial sums. To absorb the factor \\(m\\), use absolute convergence at a slightly larger distance from \\(x_0\\).",
+      "proof": "<p>Write \\(f_n(x)=\\sum_{m=0}^{n}a_m(x-x_0)^m\\). These polynomials converge pointwise to \\(f\\), and \\(f_n'(x)=\\sum_{m=1}^{n}m a_m(x-x_0)^{m-1}\\). Fix a closed interval \\(J=[a,b]\\subset I\\). Choose \\(0&lt;r&lt;s&lt;\\rho\\) so that \\(|x-x_0|\\leq r\\) on \\(J\\). Then</p>\n\\[|m a_m(x-x_0)^{m-1}|\\leq m|a_m|r^{m-1}.\\]\n<p>In the binomial expansion of \\(s^m=(r+(s-r))^m\\), the terms are nonnegative and one term is \\(mr^{m-1}(s-r)\\). Thus</p>\n\\[m|a_m|r^{m-1}\\leq\\frac{|a_m|s^m}{s-r}.\\]\n<p>Absolute convergence at \\(x_0+s\\) gives \\(\\sum_{m=1}^{\\infty}|a_m|s^m&lt;\\infty\\). The M-test gives uniform convergence of \\(f_n'\\) on \\(J\\). By the theorem on differentiating a limit, the sum of the derivative series equals \\(f'\\) on the interior of \\(J\\). Every \\(x\\in I\\) lies in the interior of such a \\(J\\).</p>",
+      "dependencies": [
+        {
+          "id": "power-series-as-limits",
+          "kind": "definition",
+          "why": "The partial sums converge pointwise to \\(f\\), and absolute convergence at \\(x_0+s\\) supplies the numerical majorant."
+        },
+        {
+          "id": "power-rule",
+          "kind": "proof",
+          "why": "Differentiating a finite polynomial sum gives the factors \\(m(x-x_0)^{m-1}\\)."
+        },
+        {
+          "id": "weierstrass-m-test",
+          "kind": "proof",
+          "why": "The summable bounds yield uniform convergence of the derivative series on \\(J\\)."
+        },
+        {
+          "id": "differentiating-a-limit",
+          "kind": "proof",
+          "why": "Pointwise convergence of the polynomials and uniform convergence of their derivatives identify \\(f'\\)."
+        }
+      ],
+      "group": "power-series-and-polynomial-approximation"
+    },
+    {
+      "id": "integrating-a-power-series",
+      "title": "Integrating a power series",
+      "kind": "theorem",
+      "statement": "Suppose \\(f(x)=\\sum_{m=0}^{\\infty}a_m(x-x_0)^m\\) on its open interval of convergence \\(I=(x_0-\\rho,x_0+\\rho)\\), where \\(\\rho&gt;0\\). For \\(a&lt;b\\) with \\([a,b]\\subseteq I\\),\n\\[\\int_a^b f(x)\\,\\mathrm{d}x\n=\\sum_{m=0}^{\\infty}a_m\\left[\\frac{(x-x_0)^{m+1}}{m+1}\\right]_a^b.\\]",
+      "idea": "Place the interval of integration inside a smaller closed interval of uniform convergence. Integrate the polynomial partial sums there and take their limit.",
+      "proof": "<p>Choose \\(0&lt;r&lt;\\rho\\) with \\([a,b]\\subseteq[x_0-r,x_0+r]\\). The partial sums \\(f_n\\) converge uniformly to \\(f\\) there, hence also on \\([a,b]\\). Integrating the uniform limit gives</p>\n\\[\\begin{aligned}\n\\int_a^b f\n&amp;=\\lim_{n\\to\\infty}\\int_a^b f_n\\\\\n&amp;=\\lim_{n\\to\\infty}\\sum_{m=0}^{n}a_m\\int_a^b(x-x_0)^m\\,\\mathrm{d}x\\\\\n&amp;=\\sum_{m=0}^{\\infty}a_m\\left[\\frac{(x-x_0)^{m+1}}{m+1}\\right]_a^b.\n\\end{aligned}\\]",
+      "dependencies": [
+        {
+          "id": "uniform-convergence-of-power-series",
+          "kind": "proof",
+          "why": "The partial sums converge uniformly on every closed interval inside \\(I\\)."
+        },
+        {
+          "id": "interchanging-limits-and-integrals",
+          "kind": "proof",
+          "why": "It passes the limit of the partial sums through the integral on \\([a,b]\\)."
+        },
+        {
+          "id": "integral-linearity",
+          "kind": "proof",
+          "why": "Each finite partial sum integrates as a sum of monomial integrals."
+        },
+        {
+          "id": "ftoc-part-1",
+          "kind": "proof",
+          "why": "Evaluating an antiderivative of each monomial at \\(a\\) and \\(b\\) gives the bracketed expression."
+        }
+      ],
+      "group": "power-series-and-polynomial-approximation"
+    },
+    {
+      "id": "recovering-power-series-coefficients",
+      "title": "Recovering the coefficients",
+      "kind": "theorem",
+      "statement": "Suppose that on an open interval containing \\(x_0\\) we have \\(f(x)=\\sum_{n=0}^{\\infty}a_n(x-x_0)^n\\). Then for every integer \\(k\\geq0\\),\n\\[a_k=\\frac{f^{(k)}(x_0)}{k!}.\\]\nThe expansion of \\(f\\) about this center is unique and agrees with its Taylor series there.",
+      "idea": "Differentiate \\(k\\) times and evaluate at the center. Only the term of degree \\(k\\) contributes a constant.",
+      "proof": "<p>For \\(k=0\\), evaluating at \\(x_0\\) gives \\(a_0=f(x_0)\\). For \\(k\\geq1\\), successive term-by-term differentiation on an open neighborhood of \\(x_0\\) gives</p>\n\\[f^{(k)}(x)=\\sum_{n=k}^{\\infty}\\frac{n!}{(n-k)!}a_n(x-x_0)^{n-k}.\\]\n<p>The term with \\(n=k\\) is \\(k!a_k\\). Every term with \\(n&gt;k\\) vanishes at \\(x=x_0\\). Thus \\(f^{(k)}(x_0)=k!a_k\\), which determines every coefficient from \\(f\\).</p>",
+      "dependencies": [
+        {
+          "id": "power-series-as-limits",
+          "kind": "definition",
+          "why": "Real analyticity at \\(x_0\\) provides a power series expansion on a neighborhood of that point."
+        },
+        {
+          "id": "differentiating-a-power-series",
+          "kind": "proof",
+          "why": "Term-by-term differentiation identifies the \\(k\\)th derivative on a neighborhood of the center."
+        },
+        {
+          "id": "taylor-polynomial",
+          "kind": "definition",
+          "why": "The recovered coefficients are precisely the coefficients of the Taylor polynomials at \\(x_0\\)."
+        }
+      ],
+      "group": "power-series-and-polynomial-approximation"
+    },
+    {
+      "id": "weierstrass-approximation-theorem",
+      "title": "The Weierstrass approximation theorem",
+      "kind": "theorem",
+      "statementOnly": true,
+      "statement": "Let \\(a&lt;b\\) and \\(f\\in C([a,b])\\). There exist polynomials \\(P_n\\) that converge uniformly to \\(f\\) on \\([a,b]\\). Equivalently, for every \\(\\epsilon&gt;0\\) there is a polynomial \\(P\\) such that\n\\[|f(x)-P(x)|&lt;\\epsilon\\qquad(x\\in[a,b]).\\]",
+      "idea": "Taylor's estimate \\(|f(x)-P_{k-1}(x)|\\leq M|x-x_0|^k/k!\\) controls a local error when \\(|f^{(k)}|\\leq M\\) near \\(x_0\\). The Weierstrass theorem needs only continuity on a closed bounded interval. Even for a nowhere-differentiable continuous function, one polynomial can achieve the prescribed accuracy on the entire interval.",
+      "dependencies": [
+        {
+          "id": "continuity-at-a-point",
+          "kind": "definition",
+          "why": "The hypothesis is continuity of \\(f\\) at every point of \\([a,b]\\)."
+        },
+        {
+          "id": "uniform-convergence",
+          "kind": "definition",
+          "why": "A single polynomial must approximate \\(f\\) to the prescribed tolerance at every \\(x\\) in the interval."
+        }
+      ],
+      "group": "power-series-and-polynomial-approximation"
     },
     {
       "id": "absolute-value-inequalities",
