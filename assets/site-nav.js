@@ -52,9 +52,14 @@
           href: "/18.100a/ai-use/"
         },
         {
+          id: "18-100a-exam-1-prep",
+          label: "exam-1-prep(experimental)/",
+          href: "/18.100a/exam-1-prep(experimental)/"
+        },
+        {
           id: "18-100a-exam-prep",
           label: "exam-2-prep(experimental)/",
-          href: "/18.100a/exam-prep(experimental)/"
+          href: "/18.100a/exam-2-prep(experimental)/"
         },
         {
           id: "18-100a-exam-3-prep",
