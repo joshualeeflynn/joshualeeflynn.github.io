@@ -401,6 +401,8 @@
         {
           "id": "review-direct-22",
           "title": "Two orders of taking limits",
+          "scopeLabel": "Optional iterated-limit calculation",
+          "scopeNote": "Computing the two iterated limits is optional. Using continuity of uniform limits to decide whether the sequence converges uniformly is covered on Exam 3.",
           "section": "Convergence of sequences of functions",
           "tags": [
             "Iterated limits",

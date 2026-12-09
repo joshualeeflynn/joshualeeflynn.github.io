@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const data = window.Exam3Data;
+  const { appendScopeLabel, isReviewTopic } = window.Exam3Core;
   const isPractice = document.body.dataset.collection === 'practice';
   const collection = isPractice ? window.Exam3Practice : window.Exam3Psets;
   const model = window.Exam3PsetsModel.createModel(collection, data);
@@ -52,7 +53,11 @@
     });
 
     const note = make('div', 'solution-lock-note');
-    const instruction = make('p', '', 'Mark each topic Confident (thumbs up) to unlock this solution.');
+    const requiredIds = problem.usefulTopicIds.filter(id => isReviewTopic(topics.get(id)));
+    const instructionText = requiredIds.length === problem.usefulTopicIds.length
+      ? 'Mark each topic Confident (thumbs up) to unlock this solution.'
+      : 'Mark each required topic Confident (thumbs up) to unlock this solution.';
+    const instruction = make('p', '', instructionText);
     instruction.id = `${problem.id}-solution-requirements`;
     const list = make('ul');
     const controls = new Map();
@@ -74,17 +79,18 @@
         }
       });
       controls.set(id, rating);
-      item.append(link, rating.element);
+      item.append(link);
+      appendScopeLabel(item, topics.get(id));
+      item.append(rating.element);
       list.append(item);
     }
     note.append(instruction, list);
 
     function update(ratings) {
-      let locked = false;
       for (const [id, rating] of controls) {
         rating.set(ratings[id]);
-        if (ratings[id] !== 'confident') locked = true;
       }
+      const locked = requiredIds.some(id => ratings[id] !== 'confident');
       copy.hidden = locked;
       instruction.hidden = !locked;
       shackle.setAttribute('d', locked ? 'M5 11V7a4 4 0 0 1 8 0v4' : 'M13 11V7a4.5 4.5 0 0 1 9 0v1');
@@ -111,7 +117,7 @@
     summary.append(make('span', 'problem-number', numberText));
     if (isPractice) summary.append(make('span', 'problem-tags', problem.tags.join(' · ')));
     else summary.append(make('span', 'problem-title', problem.title));
-    if (problem.scopeNote) summary.append(make('span', 'problem-scope-badge', 'Additional background'));
+    appendScopeLabel(summary, problem, 'problem-scope-badge');
     const rating = window.Exam3ConfidenceControls.create({
       id: `problem-rating-${problem.id}`, topicId: problem.id,
       label: `My confidence in ${label}`,
@@ -143,7 +149,9 @@
           link.href = `index.html#${id}`;
           const badge = make('span', 'confidence-badge');
           badges.push({ id, badge });
-          item.append(link, badge);
+          item.append(link);
+          appendScopeLabel(item, topics.get(id));
+          item.append(badge);
           list.append(item);
         }
         topicFold.append(list);
@@ -266,6 +274,7 @@
     const note = $('psets-storage-note');
     note.dataset.temporary = String(!store.persistent());
     note.textContent = store.persistent() ? '' : 'Browser storage is unavailable. Confidence selections may not be shared between pages.';
+    if (location.protocol === 'file:') note.textContent += ' Use the local web preview to share confidence selections between pages.';
     note.hidden = !note.textContent;
   }
   function revealProblem() {

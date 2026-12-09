@@ -5,6 +5,34 @@
     theorem: { symbol: '○', label: 'Theorem' },
     example: { symbol: '△', label: 'Example' }
   };
+  const scopeLabels = {
+    excluded: 'Not covered on Exam 3',
+    optional: 'Optional',
+    background: 'Prerequisite',
+    covered: 'Covered on Exam 3'
+  };
+  function getScopeLabel(item) {
+    return item.scopeLabel || scopeLabels[item.examScope] || '';
+  }
+  function isReviewTopic(node) {
+    return node.examScope !== 'excluded' && node.examScope !== 'optional';
+  }
+  function appendScopeLabel(container, item, className = 'scope-label') {
+    const text = getScopeLabel(item);
+    if (!text) return;
+    const label = document.createElement('span');
+    label.className = className;
+    label.textContent = text;
+    if (item.examScope) label.dataset.scope = item.examScope;
+    if (item.scopeNote) label.title = item.scopeNote;
+    container.append(label);
+  }
+  function showScope(container, node) {
+    container.replaceChildren();
+    container.hidden = !getScopeLabel(node);
+    appendScopeLabel(container, node);
+    if (node.scopeNote) container.append(document.createTextNode(' ' + node.scopeNote));
+  }
   function createModel(data) {
     const byId = new Map(data.nodes.map(node => [node.id, node]));
     const groupById = new Map(data.groups.map(group => [group.id, group]));
@@ -16,7 +44,7 @@
     function search(query) {
       const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
       return data.nodes.filter(node => {
-        const text = normalize([node.title, groupById.get(node.group).label, plain(node.statement)].join(' '));
+        const text = normalize([node.title, groupById.get(node.group).label, plain(node.statement), getScopeLabel(node)].join(' '));
         return terms.every(term => text.includes(term));
       });
     }
@@ -31,6 +59,7 @@
     }
     return { byId, groupById, edges, search, neighborhood, fromHash, plain, kinds };
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { createModel };
-  else root.Exam3Core = { createModel };
+  const api = { createModel, getScopeLabel, isReviewTopic, appendScopeLabel, showScope };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Exam3Core = api;
 })(typeof window !== 'undefined' ? window : globalThis);

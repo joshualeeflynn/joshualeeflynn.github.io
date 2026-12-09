@@ -882,6 +882,7 @@
     {
       "id": "riemann-integral",
       "title": "Riemann Integral Theorem",
+      "expectation": "Know that every choice of tags gives the same limit as the mesh tends to zero. The separate proof of uniqueness is optional review.",
       "kind": "theorem",
       "statement": "<p>Let \\(a&lt;b\\) and let \\(f\\in C([a,b]),\\) the set of continuous real-valued functions on \\([a,b].\\) There is a unique \\(L\\in\\mathbb R\\) such that for every sequence of tagged partitions \\((\\underline{x}^{\\,r},\\underline{\\xi}^{\\,r})\\) of \\([a,b],\\)</p>\n\\[\\lVert\\underline{x}^{\\,r}\\rVert\\to0\\quad\\implies\\quad S_f(\\underline{x}^{\\,r},\\underline{\\xi}^{\\,r})\\to L.\\]\n<p>This common limit is the Riemann integral of \\(f\\) on \\([a,b],\\) denoted</p>\n\\[\\int_a^b f(x)\\,\\mathrm{d}x\\qquad\\text{or}\\qquad\\int_a^b f.\\]",
       "idea": "The sums approach the signed area determined by \\(f.\\) To apply the theorem, identify the tags and widths in the sum and check that the mesh tends to zero.",
@@ -903,6 +904,8 @@
     {
       "id": "riemann-integral-uniqueness",
       "title": "Uniqueness of a common limit of Riemann sums",
+      "scopeLabel": "Uniqueness proof optional",
+      "expectation": "Know that every choice of tags gives the same limit as the mesh tends to zero. The separate proof of uniqueness is optional review.",
       "kind": "theorem",
       "statement": "Let \\(a&lt;b\\) and \\(f:[a,b]\\to\\mathbb R.\\) Suppose \\(L\\) and \\(L'\\) both have the following property: along every sequence of tagged partitions of \\([a,b]\\) whose mesh tends to zero, the Riemann sums of \\(f\\) tend to that number. Then \\(L=L'.\\)",
       "idea": "Choose a single sequence of partitions to which both hypotheses apply. Its sums would have to converge to both proposed limits.",
@@ -1333,6 +1336,8 @@
     {
       "id": "interchanging-limits",
       "title": "Interchanging limits",
+      "examScope": "optional",
+      "scopeNote": "Computing the two orders of limits is extra practice. A discontinuous pointwise limit rules out uniform convergence of continuous functions.",
       "kind": "example",
       "statement": "Compute the two iterated limits of \\(a_{n,k}=n/(n+k)\\) as \\(n,k\\to\\infty\\). Then compute the two orders of taking \\(n\\to\\infty\\) and \\(x\\to1^-\\) in \\(x^n\\).",
       "idea": "In each inner limit, hold the other variable fixed. The resulting function or sequence is the input to the outer limit.",
@@ -1591,6 +1596,8 @@
       "title": "The Weierstrass approximation theorem",
       "kind": "theorem",
       "statementOnly": true,
+      "examScope": "excluded",
+      "scopeNote": "Exam 3 ends at Recovering the coefficients, the section immediately before this theorem.",
       "statement": "Let \\(a&lt;b\\) and \\(f\\in C([a,b])\\). There exist polynomials \\(P_n\\) that converge uniformly to \\(f\\) on \\([a,b]\\). Equivalently, for every \\(\\epsilon&gt;0\\) there is a polynomial \\(P\\) such that\n\\[|f(x)-P(x)|&lt;\\epsilon\\qquad(x\\in[a,b]).\\]",
       "idea": "Taylor's estimate \\(|f(x)-P_{k-1}(x)|\\leq M|x-x_0|^k/k!\\) controls a local error when \\(|f^{(k)}|\\leq M\\) near \\(x_0\\). The Weierstrass theorem needs only continuity on a closed bounded interval. Even for a nowhere-differentiable continuous function, one polynomial can achieve the prescribed accuracy on the entire interval.",
       "dependencies": [
@@ -1609,6 +1616,7 @@
     },
     {
       "id": "absolute-value-inequalities",
+      "examScope": "background",
       "title": "Triangle and reverse triangle inequalities",
       "kind": "theorem",
       "statement": "For real \\(u,v,\\)\n\\[\n|u+v|\\le |u|+|v|,\\qquad\n\\bigl||u|-|v|\\bigr|\\le |u-v|.\n\\]",
@@ -1619,6 +1627,7 @@
     },
     {
       "id": "archimedean-property-and-rational-density",
+      "examScope": "background",
       "title": "The Archimedean property and density of the rationals",
       "kind": "theorem",
       "statement": "<p>If \\(x,y\\in\\mathbb R\\) and \\(x&gt;0,\\) there is \\(n\\in\\mathbb N\\) with \\(nx&gt;y.\\) In particular, the natural numbers are unbounded above. For each \\(t\\in\\mathbb R\\) there is a unique integer \\(k\\) with \\(k\\le t&lt;k+1.\\)</p>\n<p>If \\(a&lt;b,\\) there exists \\(q\\in\\mathbb Q\\) with \\(a&lt;q&lt;b.\\)</p>",
@@ -1629,6 +1638,7 @@
     },
     {
       "id": "sequence-limit-facts",
+      "examScope": "background",
       "title": "Sequence limits, squeeze, and geometric decay",
       "kind": "theorem",
       "statement": "<p>A real sequence \\(a_n\\) converges to \\(L\\) if for each \\(\\varepsilon&gt;0\\) there is \\(N\\in\\mathbb N\\) such that \\(n\\ge N\\) implies \\(|a_n-L|&lt;\\varepsilon.\\) A sequence has at most one limit. Every subsequence of a convergent sequence has the same limit.</p>\n<p>If \\(u_n\\to U\\) and \\(v_n\\to V,\\) then \\(u_n\\pm v_n\\to U\\pm V\\) and \\(u_nv_n\\to UV.\\) If \\(V\\ne0,\\) the quotients \\(u_n/v_n\\) are eventually defined and converge to \\(U/V.\\)</p>\n<p>Every convergent real sequence is bounded. If \\(u_n\\le v_n\\) eventually and \\(u_n\\to U,\\ v_n\\to V,\\) then \\(U\\le V.\\) If \\(0\\le |a_n-L|\\le b_n\\) eventually and \\(b_n\\to0,\\) then \\(a_n\\to L.\\) Two useful bounds tending to zero are \\(1/n\\) and \\(r^n\\) for \\(0&lt;r&lt;1.\\)</p>",
@@ -1650,6 +1660,7 @@
     },
     {
       "id": "sequence-convergence-theorems",
+      "examScope": "background",
       "title": "Monotone convergence, Bolzano–Weierstrass, and Cauchy completeness",
       "kind": "theorem",
       "statement": "<p><strong>Monotone Convergence Theorem.</strong> An increasing real sequence bounded above converges to its supremum. A decreasing real sequence bounded below converges to its infimum.</p>\n<p><strong>Bolzano–Weierstrass.</strong> Every bounded real sequence has a convergent subsequence.</p>\n<p><strong>Cauchy completeness.</strong> A real sequence converges if and only if it is Cauchy, meaning that for each \\(\\varepsilon&gt;0\\) there exists \\(N\\in\\mathbb N\\) such that \\(|x_n-x_m|&lt;\\varepsilon\\) for all \\(n,m\\ge N.\\)</p>",
@@ -1671,6 +1682,7 @@
     },
     {
       "id": "sequential-characterization-of-continuity",
+      "examScope": "covered",
       "title": "Sequential characterization of continuity",
       "kind": "theorem",
       "statement": "Let \\(f:S\\to\\mathbb R\\) and \\(c\\in S.\\) Then \\(f\\) is continuous at \\(c\\) if and only if every sequence \\(x_n\\in S\\) with \\(x_n\\to c\\) satisfies \\(f(x_n)\\to f(c).\\)",
@@ -1692,6 +1704,7 @@
     },
     {
       "id": "continuous-function-operations",
+      "examScope": "covered",
       "title": "Algebra and composition of continuous functions",
       "kind": "theorem",
       "statement": "<p>Let \\(f,g:S\\to\\mathbb R\\) be continuous at \\(c\\in S.\\) Then \\(f+g,\\) \\(f-g,\\) \\(fg,\\) and \\(|f|\\) are continuous at \\(c.\\) The quotient \\(f/g\\) is defined on \\(\\{x\\in S:g(x)\\ne0\\}\\) and is continuous at \\(c\\) whenever \\(g(c)\\ne0.\\) Constant functions, the identity, and polynomials are continuous on \\(\\mathbb R.\\)</p>\n<p>If \\(g:A\\to B\\) is continuous at \\(c\\in A\\) and \\(h:B\\to\\mathbb R\\) is continuous at \\(g(c),\\) then \\(h\\circ g\\) is continuous at \\(c.\\)</p>",
@@ -1718,6 +1731,7 @@
     },
     {
       "id": "lipschitz-condition",
+      "examScope": "background",
       "title": "The Lipschitz condition and its negation",
       "kind": "definition",
       "statement": "A function \\(f:S\\to\\mathbb R\\) is Lipschitz on \\(S\\subseteq\\mathbb R\\) if there is \\(K\\ge0\\) such that\n\\[|f(x)-f(y)|\\le K|x-y|\\qquad(x,y\\in S).\\]",
@@ -1728,6 +1742,7 @@
     },
     {
       "id": "trigonometric-facts",
+      "examScope": "background",
       "title": "Sine and cosine in radians",
       "kind": "theorem",
       "statement": "<p>The functions \\(\\sin x\\) and \\(\\cos x\\) are continuous on \\(\\mathbb R.\\) The unit circle gives \\(|\\sin x|\\le1,\\) \\(|\\cos x|\\le1,\\) and \\(|\\sin x|\\le |x|.\\) At \\(0\\) their values are \\(0,1,\\) respectively, and at \\(\\pi/2\\) they are \\(1,0.\\) For \\(n\\in\\mathbb Z,\\) \\(\\sin(n\\pi)=0\\) and \\(\\cos(n\\pi)=(-1)^n.\\)</p>\n<p>Pset 8, Problem 5 and Practice Problem 11 use the familiar derivative formulas</p>\n\\[(\\sin x)'=\\cos x,\\qquad (\\cos x)'=-\\sin x.\\]",

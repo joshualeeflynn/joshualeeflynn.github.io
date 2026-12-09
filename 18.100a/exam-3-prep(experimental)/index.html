@@ -35,16 +35,17 @@
   <div class="app-layout">
     <aside class="sidebar" aria-label="Topic index">
       <div class="index-heading"><h2>Topics</h2><span id="topic-count" class="small-label"></span></div>
-      <label class="search-label" for="search">Find a topic</label>
+      <label class="search-label" for="search">Find a theorem or definition</label>
       <div class="search-wrap"><input id="search" type="search" placeholder="Try “Rolle”" autocomplete="off" spellcheck="false"><button id="clear-search" type="button" aria-label="Clear search" hidden>×</button></div>
       <p id="search-status" class="search-status" role="status"></p>
-      <nav id="topic-index" aria-label="Topics by unit"></nav>
+      <nav id="topic-index" aria-label="Theorems, definitions, and examples"></nav>
     </aside>
     <main id="main" tabindex="-1">
       <div class="workspace-toolbar">
         <span class="eyebrow" id="topic-group"></span>
       </div>
       <h1 id="topic-title"></h1>
+      <p id="topic-scope" class="scope-detail" hidden></p>
       <p id="expectation" class="expectation"></p>
       <section class="result-confidence" aria-label="Your confidence in this topic">
         <div id="result-confidence"></div>

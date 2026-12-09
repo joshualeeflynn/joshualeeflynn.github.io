@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Explore how the results covered so far for MIT 18.100A Exam 3 depend on each other.">
+  <meta name="description" content="All Exam 3 definitions and results in one branching dependency map for MIT 18.100A.">
   <title>The big picture · Exam 3 · 18.100A</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="confidence.css">
@@ -32,7 +32,7 @@
   <p id="math-status" class="math-status" role="status" hidden></p>
   <main id="overview-main" tabindex="-1">
     <header class="overview-intro">
-      <p class="eyebrow">Exam 3 · Lectures covered so far</p>
+      <p class="eyebrow">The whole course segment, connected</p>
       <h1>The big picture</h1>
       <p class="overview-lead">Follow the ideas from earlier tools to the results that use them. Every topic appears once; shared prerequisites can branch into several arguments.</p>
       <p id="overview-count" class="overview-count"></p>
@@ -40,13 +40,13 @@
     <noscript><p>Enable JavaScript to display the dependency map.</p></noscript>
     <div id="overview-error" role="alert" hidden></div>
     <section class="overview-toolbar" aria-label="Map controls">
-      <label for="find-topic">Find a topic <select id="find-topic"><option value="">Choose a topic…</option></select></label>
+      <label for="find-topic">Find a topic <select id="find-topic"><option value="">Choose a theorem or definition…</option></select></label>
       <label class="overview-checkbox"><input id="show-all-lines" type="checkbox" checked> Show all connections</label>
       <div class="overview-legend" aria-label="Connection legend"><span><i class="line-sample" aria-hidden="true"></i>Proof use</span><span><i class="line-sample definition-line" aria-hidden="true"></i>Definition / meaning</span></div>
     </section>
     <section id="selection-bar" class="selection-bar" aria-labelledby="selection-title">
       <div class="selection-top">
-        <div><h2 id="selection-title">Select a topic to trace its connections</h2><p id="selection-summary">All topics stay visible. Earlier tools are highlighted in green; later results in blue.</p></div>
+        <div><h2 id="selection-title">Select a topic to trace its connections</h2><p id="selected-scope" class="scope-detail" hidden></p><p id="selection-summary">All topics stay visible. Earlier tools are highlighted in green; later results in blue.</p></div>
         <div class="selection-actions"><a id="open-result" class="primary-button" hidden>View topic ↗</a><button id="clear-selection" class="text-button" type="button" disabled>Clear selection</button></div>
       </div>
       <div id="overview-confidence" class="overview-confidence" hidden>

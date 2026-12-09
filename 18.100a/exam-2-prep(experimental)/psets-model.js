@@ -9,9 +9,10 @@
       setIds.add(set.id);
       for (const problem of set.problems) {
         if (byId.has(problem.id)) throw new Error(`Duplicate problem: ${problem.id}`);
-        const usefulTopicIds = [...new Set(problem.topicGroups.flatMap(group => group.topicIds))];
+        const topicGroups = problem.topicGroups || [{ topicIds: problem.topicIds }];
+        const usefulTopicIds = [...new Set(topicGroups.flatMap(group => group.topicIds))];
         const relatedIds = [...new Set([...usefulTopicIds, ...(problem.relatedTopicIds || [])])];
-        const entry = { ...problem, setId: set.id, setNumber: set.number, usefulTopicIds };
+        const entry = { ...problem, setId: set.id, setNumber: set.number, setTitle: set.title, problemLabel: set.problemLabel || 'Practice problem', topicGroups, usefulTopicIds };
         byId.set(problem.id, entry);
         for (const id of relatedIds) {
           if (!topicIds.has(id)) throw new Error(`Unknown topic ${id} in ${problem.id}`);

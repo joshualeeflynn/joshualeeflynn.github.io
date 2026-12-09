@@ -566,6 +566,96 @@
       ],
       "sourceSha256": "381ad09550530f7204594de7ea6061ba68332cd45a2f6646180defd7909179d6",
       "solutionSourceSha256": "97e0bcb8e29b72c9cbf77f04a74c89f122c9a2b89f147f43386a1bf022e241c9"
+    },
+    {
+      "id": "exam2",
+      "number": 2,
+      "title": "Exam 2",
+      "problemLabel": "Problem",
+      "source": "exam2/exam2.tex",
+      "solutionSource": "exam2/exam2-solutions.tex",
+      "problems": [
+        {
+          "id": "exam2-1",
+          "number": 1,
+          "title": "Limits of maxima and minima",
+          "graded": true,
+          "points": 10,
+          "statement": "<p>Suppose that \\(x_n\\to x\\) and \\(y_n\\to y\\). Prove that</p>\n\\[\n\\max\\{x_n,y_n\\}\\to\\max\\{x,y\\}\n\\qquad\\text{and}\\qquad\n\\min\\{x_n,y_n\\}\\to\\min\\{x,y\\}.\n\\]\n<p><strong>Hint:</strong> Express the maximum and minimum of two real numbers in terms of their sum and the absolute value of their difference.</p>",
+          "solution": "<p>For \\(u,v\\in\\mathbb R\\),</p>\n\\[\n\\max\\{u,v\\}=\\frac{u+v+|u-v|}{2},\n\\qquad\n\\min\\{u,v\\}=\\frac{u+v-|u-v|}{2}.\n\\]\n<p>These identities follow by considering the cases \\(u\\geq v\\) and \\(u&lt;v\\).\nSince \\(x_n\\to x\\) and \\(y_n\\to y\\), the limit laws and the absolute-value limit theorem give</p>\n\\[\nx_n+y_n\\to x+y,\n\\qquad |x_n-y_n|\\to|x-y|.\n\\]\n<p>Consequently,</p>\n\\[\n\\begin{aligned}\n  \\max\\{x_n,y_n\\}\n  &amp;=\\frac{x_n+y_n+|x_n-y_n|}{2}\\\\\n  &amp;\\longrightarrow\\frac{x+y+|x-y|}{2}=\\max\\{x,y\\},\n\\end{aligned}\n\\]\n<p>and similarly,</p>\n\\[\n\\begin{aligned}\n  \\min\\{x_n,y_n\\}\n  &amp;=\\frac{x_n+y_n-|x_n-y_n|}{2}\\\\\n  &amp;\\longrightarrow\\frac{x+y-|x-y|}{2}=\\min\\{x,y\\}.\n\\end{aligned}\n\\]",
+          "topicGroups": [
+            {
+              "label": "Main tools",
+              "topicIds": [
+                "sequence-algebra",
+                "powers-roots-absolute"
+              ]
+            }
+          ],
+          "relatedTopicIds": [
+            "max-min"
+          ]
+        },
+        {
+          "id": "exam2-2",
+          "number": 2,
+          "title": "Absolute convergence with bounded factors",
+          "graded": true,
+          "points": 10,
+          "statement": "<p>Let \\(\\{x_n\\}\\) and \\(\\{y_n\\}\\) be sequences of real numbers.\nSuppose that \\(\\sum_{n=1}^{\\infty}|x_n|\\) converges and that \\(\\{y_n\\}\\) is bounded.\nUse the Cauchy criterion for series to prove that</p>\n\\[\\sum_{n=1}^{\\infty}x_ny_n\\]\n<p>converges absolutely.</p>",
+          "solution": "<p>Choose \\(B&gt;0\\) such that \\(|y_n|\\leq B\\) for every \\(n\\in\\mathbb N\\).\nLet \\(\\varepsilon&gt;0\\). Since \\(\\sum_{n=1}^{\\infty}|x_n|\\) converges, the Cauchy criterion for series gives \\(N\\in\\mathbb N\\) such that</p>\n\\[\n\\sum_{k=m+1}^{\\ell}|x_k|&lt;\\frac{\\varepsilon}{B}\n\\qquad\\text{whenever }\\ell&gt;m\\geq N.\n\\]\n<p>For these indices,</p>\n\\[\n\\begin{aligned}\n  \\left|\\sum_{k=m+1}^{\\ell}|x_ky_k|\\right|\n  &amp;=\\sum_{k=m+1}^{\\ell}|x_ky_k|\\\\\n  &amp;\\leq B\\sum_{k=m+1}^{\\ell}|x_k|&lt;\\varepsilon.\n\\end{aligned}\n\\]\n<p>Thus \\(\\sum_{n=1}^{\\infty}|x_ny_n|\\) converges by the Cauchy criterion for series.\nHence \\(\\sum_{n=1}^{\\infty}x_ny_n\\) converges absolutely.</p>",
+          "topicGroups": [
+            {
+              "label": "Main tools",
+              "topicIds": [
+                "series-cauchy",
+                "absolute-definition"
+              ]
+            }
+          ],
+          "relatedTopicIds": []
+        },
+        {
+          "id": "exam2-3",
+          "number": 3,
+          "title": "Positivity near a continuity point",
+          "graded": true,
+          "points": 10,
+          "statement": "<p>Let \\(f:\\mathbb R\\to\\mathbb R\\) be continuous at \\(c\\in\\mathbb R\\), and suppose that \\(f(c)&gt;0\\).\nProve that there exists \\(\\delta&gt;0\\) such that, for every \\(x\\in\\mathbb R\\),</p>\n\\[|x-c|&lt;\\delta\\implies f(x)&gt;\\frac{f(c)}2.\\]",
+          "solution": "<p>Since \\(f(c)&gt;0\\), we may apply continuity at \\(c\\) with \\(\\varepsilon=f(c)/2&gt;0\\).\nThere exists \\(\\delta&gt;0\\) such that, for every \\(x\\in\\mathbb R\\),</p>\n\\[|x-c|&lt;\\delta\\implies |f(x)-f(c)|&lt;\\frac{f(c)}2.\\]\n<p>For any such \\(x\\),</p>\n\\[f(x)-f(c)\\geq-|f(x)-f(c)|&gt;-\\frac{f(c)}2,\\]\n<p>so</p>\n\\[f(x)&gt;f(c)-\\frac{f(c)}2=\\frac{f(c)}2.\\]\n<p>This is the required conclusion.</p>",
+          "topicGroups": [
+            {
+              "label": "Main tools",
+              "topicIds": [
+                "continuity"
+              ]
+            }
+          ],
+          "relatedTopicIds": []
+        },
+        {
+          "id": "exam2-4",
+          "number": 4,
+          "title": "A scaling identity and a right-hand limit",
+          "graded": true,
+          "points": 10,
+          "statement": "<p>Let \\(f:(0,\\infty)\\to\\mathbb R\\) satisfy</p>\n\\[f(2x)=f(x)\\qquad(x&gt;0).\\]\n<p>Let \\(L\\in\\mathbb R\\).</p>\n<p>Suppose that</p>\n\\[\\lim_{x\\to0^+}f(x)=L.\\]\n<p>Prove that \\(f(x)=L\\) for every \\(x&gt;0\\).</p>\n<p><strong>Hint:</strong> Fix \\(x&gt;0\\) and consider \\(x/2^n\\).</p>",
+          "solution": "<p>Fix \\(x&gt;0\\). Applying the scaling identity at \\(x/2^n&gt;0\\) gives</p>\n\\[\nf\\left(\\frac{x}{2^n}\\right)\n=f\\left(\\frac{x}{2^{n-1}}\\right)\n\\qquad(n\\geq1).\n\\]\n<p>Repeatedly applying this equality yields</p>\n\\[\nf\\left(\\frac{x}{2^n}\\right)=f(x)\n\\qquad\\text{for every }n\\in\\mathbb N.\n\\]\n<p>Since \\(x/2^n&gt;0\\) and \\(x/2^n\\to0\\), the sequential characterization of the given right-hand limit implies</p>\n\\[f\\left(\\frac{x}{2^n}\\right)\\longrightarrow L.\\]\n<p>But this is the constant sequence with value \\(f(x)\\), whose limit is \\(f(x)\\).\nUniqueness of limits therefore gives \\(f(x)=L\\).\nSince \\(x&gt;0\\) was arbitrary, \\(f(x)=L\\) for every \\(x&gt;0\\).</p>",
+          "topicGroups": [
+            {
+              "label": "Main tools",
+              "topicIds": [
+                "one-sided",
+                "function-sequential",
+                "geometric-limits"
+              ]
+            }
+          ],
+          "relatedTopicIds": []
+        }
+      ],
+      "sourceSha256": "b8f33c9a87157e7fa1b4129e32dbd0098a2d2f370ab09267202e8e81432a57d2",
+      "solutionSourceSha256": "934b39b1b139fea1c04cd415ca14410f0fe163c34da4e1b4fe6fbceab1692e92"
     }
   ]
 };

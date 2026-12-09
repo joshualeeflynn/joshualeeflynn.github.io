@@ -7,7 +7,7 @@
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 
   function createStore(data, options = {}) {
-    const sets = Array.isArray(options.psets?.sets) ? options.psets.sets : [];
+    const sets = [options.psets, options.practice].flatMap(collection => Array.isArray(collection?.sets) ? collection.sets : []);
     const problems = sets.flatMap(set => Array.isArray(set?.problems) ? set.problems : []);
     const ids = new Set([...data.nodes, ...problems].map(item => item?.id)
       .filter(id => typeof id === 'string' && id.length > 0 && !unsafeKeys.has(id)));

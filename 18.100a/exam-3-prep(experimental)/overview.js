@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const data = window.Exam3Data;
+  const { getScopeLabel, appendScopeLabel, showScope } = window.Exam3Core;
   const math = window.CourseMath;
   const $ = id => document.getElementById(id);
   const make = (tag, className, text) => {
@@ -52,11 +53,12 @@
         button.id = `map-node-${id}`;
         button.dataset.selectId = id;
         button.setAttribute('aria-pressed', 'false');
-        button.setAttribute('aria-label', `${node.title}. ${node.kind}. ${group.label}. Select to trace connections.`);
         const meta = make('span', 'topic-meta');
         const kind = model.kinds[node.kind];
         meta.append(make('span', '', `${kind.symbol} ${kind.label}`), make('span', '', `Unit ${group.number}`));
-        button.append(meta, make('span', 'overview-topic-title', node.title), make('span', 'confidence-badge'), make('span', 'trace-label', ' '));
+        button.append(meta, make('span', 'overview-topic-title', node.title));
+        appendScopeLabel(button, node);
+        button.append(make('span', 'confidence-badge'), make('span', 'trace-label', ' '));
         buttons.set(id, button);
         item.append(button);
         list.append(item);
@@ -69,7 +71,8 @@
       const options = make('optgroup');
       options.label = group.label;
       for (const node of data.nodes.filter(node => node.group === group.id)) {
-        const option = make('option', '', node.title);
+        const scope = getScopeLabel(node);
+        const option = make('option', '', scope ? `${node.title} — ${scope}` : node.title);
         option.value = node.id;
         options.append(option);
       }
@@ -84,7 +87,9 @@
       const badge = button.querySelector('.confidence-badge');
       badge.dataset.confidence = status;
       badge.textContent = confidenceLabels[status];
-      button.setAttribute('aria-label', `${node.title}. ${node.kind}. ${model.groupById.get(node.group).label}. My confidence: ${confidenceLabels[status]}. Select to trace connections.`);
+      const scope = getScopeLabel(node);
+      const scopeText = scope ? ` ${scope}.` : '';
+      button.setAttribute('aria-label', `${node.title}. ${node.kind}. ${model.groupById.get(node.group).label}.${scopeText} My confidence: ${confidenceLabels[status]}. Select to trace connections.`);
     }
     $('overview-confidence').hidden = !selected;
     if (selected) {
@@ -108,6 +113,7 @@
     note.textContent = confidence.persistent()
       ? 'Selections save automatically in this browser.'
       : 'Browser storage is unavailable. Selections last only while this page is open.';
+    if (location.protocol === 'file:') note.textContent += ' Use the local web preview to share selections between pages.';
     scheduleDraw();
   }
   function showConnections(id) {
@@ -121,12 +127,15 @@
         const list = make('ul');
         for (const edge of edges) {
           const item = make('li');
-          const button = make('button', '', model.byId.get(edge[endpoint]).title);
+          const neighbor = model.byId.get(edge[endpoint]);
+          const button = make('button', '', neighbor.title);
           button.type = 'button';
           button.dataset.selectId = edge[endpoint];
           const explanation = make('p');
           explanation.innerHTML = `${edge.kind === 'definition' ? 'Definition / meaning' : 'Proof use'}: ${edge.why}`;
-          item.append(button, explanation);
+          item.append(button);
+          appendScopeLabel(item, neighbor);
+          item.append(explanation);
           list.append(item);
         }
         section.append(list);
@@ -153,6 +162,7 @@
     if (id) {
       const node = model.byId.get(id);
       $('selection-title').textContent = node.title;
+      showScope($('selected-scope'), node);
       $('selection-summary').textContent = `${ancestors.size} earlier ${ancestors.size === 1 ? 'tool' : 'tools'} (green) · ${descendants.size} later ${descendants.size === 1 ? 'result' : 'results'} (blue). Includes indirect connections.`;
       math.set($('selected-statement'), node.statement);
       $('selected-proof-section').hidden = !node.proof && !node.proofNote;
@@ -167,6 +177,8 @@
       $('selection-title').textContent = 'Select a topic to trace its connections';
       $('selection-summary').textContent = 'All topics stay visible. Earlier tools are highlighted in green; later results in blue.';
       $('selection-details').open = false;
+      $('selected-scope').replaceChildren();
+      $('selected-scope').hidden = true;
       $('open-result').removeAttribute('href');
       $('overview-announcement').textContent = 'Selection cleared. All topics are shown equally.';
     }

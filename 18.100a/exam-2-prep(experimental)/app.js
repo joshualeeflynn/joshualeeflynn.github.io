@@ -2,9 +2,10 @@
   'use strict';
   const data = window.Exam2Data;
   const model = window.Exam2Core.createModel(data);
-  const practice = window.Exam2PsetsModel.createModel(window.Exam2Psets, data);
+  const psets = window.Exam2PsetsModel.createModel(window.Exam2Psets, data);
+  const practice = window.Exam2PsetsModel.createModel(window.Exam2Practice, data);
   const math = window.CourseMath;
-  const confidence = window.Exam2Confidence.createStore(data, { psets: window.Exam2Psets });
+  const confidence = window.Exam2Confidence.createStore(data, { psets: window.Exam2Psets, practice: window.Exam2Practice });
   const confidenceLabels = { confident: 'Confident', unsure: 'Unsure' };
   const $ = id => document.getElementById(id);
   const make = (tag, className, text) => {
@@ -167,13 +168,15 @@
     $('caution-block').hidden = !node.caution;
     math.set($('caution'), node.caution || '');
     document.title = `${node.title} · Exam 2 · 18.100A`;
-    const exercises = practice.relatedTo(node.id);
+    const exercises = [...psets.relatedTo(node.id), ...practice.relatedTo(node.id)];
     $('practice-section').hidden = !exercises.length;
     $('practice-links').replaceChildren(...exercises.map(problem => {
       const item = make('li');
-      const link = make('a', '', `Pset ${problem.setNumber}, Problem ${problem.number}`);
-      link.href = `psets.html#${problem.id}`;
-      link.title = problem.title;
+      const isAssigned = psets.byId.has(problem.id);
+      const label = isAssigned ? `${problem.setTitle}, Problem ${problem.number}` : `${problem.problemLabel} ${problem.number} · ${problem.tags.join(' · ')}`;
+      const link = make('a', '', label);
+      link.href = `${isAssigned ? 'psets' : 'practice'}.html#${problem.id}`;
+      if (isAssigned) link.title = problem.title;
       item.append(link);
       if (problem.scopeNote) item.append(make('span', 'practice-scope', 'Not covered on Exam 2'));
       return item;

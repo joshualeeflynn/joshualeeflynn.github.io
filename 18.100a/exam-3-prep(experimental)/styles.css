@@ -24,6 +24,12 @@ sup, sub { font-size: .75em; }
 .page-nav a:hover { background: var(--soft); }
 .reset-confidence { border: 1px solid var(--line); border-radius: 5px; padding: 9px 12px; background: var(--surface); font-size: 12px; white-space: nowrap; }
 .reset-confidence:hover { background: var(--soft); border-color: var(--accent); }
+.scope-label { display: inline-block; color: #805c25; font-size: 10px; font-weight: normal; line-height: 1.5; }
+.scope-label[data-scope="covered"], .scope-label[data-scope="background"] { color: var(--muted); }
+.scope-detail { margin-block: 8px; color: #805c25; font-size: 12px; line-height: 1.6; }
+.scope-detail .scope-label { margin-inline-end: 8px; }
+.topic-label .scope-label, .graph-node .scope-label, .overview-topic .scope-label { display: block; }
+#selected-connections .scope-label { margin-inline-start: 7px; }
 .app-layout { display: grid; grid-template-columns: 268px minmax(0, 1fr); max-width: 1660px; margin: 0 auto; }
 .sidebar { padding: 28px 20px 28px 28px; border-right: 1px solid var(--line); min-width: 0; }
 .index-heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 22px; }

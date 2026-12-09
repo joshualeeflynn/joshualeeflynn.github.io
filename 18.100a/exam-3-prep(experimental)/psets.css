@@ -41,7 +41,7 @@
 .solution-lock-icon svg { width: 1.3em; height: 1.3em; vertical-align: -0.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .solution-lock-note { margin-inline-start: 17px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .solution-lock-note ul { margin: 4px 0 0; padding: 0; list-style: none; }
-.solution-lock-note li { display: flex; align-items: center; gap: 8px; padding-block: 2px; }
+.solution-lock-note li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-block: 2px; }
 .solution-lock-note li > a { min-width: 0; overflow-wrap: anywhere; }
 .solution-lock-note .confidence-control { flex: none; }
 .solution-copy { margin-top: 8px; }

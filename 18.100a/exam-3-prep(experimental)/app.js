@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const data = window.Exam3Data;
+  const { getScopeLabel, isReviewTopic, appendScopeLabel, showScope } = window.Exam3Core;
   const model = window.Exam3Core.createModel(data);
   const psets = window.Exam3PsetsModel.createModel(window.Exam3Psets, data);
   const practice = window.Exam3PsetsModel.createModel(window.Exam3Practice, data);
@@ -28,7 +29,7 @@
 
   function announce(message) { $('announcement').textContent = message; }
   function groupConfidenceLabel(groupId) {
-    const members = data.nodes.filter(node => node.group === groupId);
+    const members = data.nodes.filter(node => node.group === groupId && isReviewTopic(node));
     const ready = members.filter(node => confidence.get(node.id) === 'confident').length;
     return `${ready}/${members.length} confident`;
   }
@@ -79,6 +80,7 @@
         const label = make('span', 'topic-label', node.title);
         const badge = make('span', 'confidence-badge', confidenceLabels[confidence.get(node.id)]);
         badge.dataset.confidence = confidence.get(node.id);
+        appendScopeLabel(label, node);
         label.append(badge);
         button.append(icon, label);
         item.append(button);
@@ -101,9 +103,11 @@
     if (!selected) {
       element.type = 'button';
       element.dataset.nodeId = id;
-      element.setAttribute('aria-label', `Explore ${node.title}`);
+      const scope = getScopeLabel(node);
+      element.setAttribute('aria-label', scope ? `Explore ${node.title}. ${scope}.` : `Explore ${node.title}`);
     }
     element.append(make('span', 'node-type', node.kind), make('span', 'node-name', node.title));
+    appendScopeLabel(element, node);
     return element;
   }
   function renderGraph() {
@@ -113,7 +117,7 @@
     $('selected-node').replaceChildren(graphNode(state.selected, true));
     $('outgoing-nodes').replaceChildren(...outgoing.map(edge => graphNode(edge.to)));
     if (!incoming.length) $('incoming-nodes').append(make('p', 'empty-lane', 'No earlier prerequisites mapped.'));
-    if (!outgoing.length) $('outgoing-nodes').append(make('p', 'empty-lane', 'No later uses in the current map.'));
+    if (!outgoing.length) $('outgoing-nodes').append(make('p', 'empty-lane', 'No later results mapped within this exam scope.'));
     $('edge-explanation').hidden = true;
     scheduleDraw();
   }
@@ -168,12 +172,18 @@
       theorem: 'Know the hypotheses and conclusion, and understand how the result is used.',
       example: 'Work through the example and identify the tools it uses.'
     };
-    $('expectation').textContent = node.expectation || prompts[node.kind];
+    showScope($('topic-scope'), node);
+    const guidance = node.examScope === 'background'
+      ? 'Recall this topic when a later argument needs it.'
+      : prompts[node.kind];
+    const expectation = $('expectation');
+    expectation.textContent = isReviewTopic(node) ? node.expectation || guidance : '';
+    expectation.hidden = !expectation.textContent;
     $('statement-heading').textContent = node.kind === 'theorem' ? 'Statement' : model.kinds[node.kind].label;
     math.set($('statement'), node.statement);
     math.set($('idea'), node.idea);
     $('proof-section').hidden = !node.proof && !node.proofNote;
-    $('proof-heading').textContent = node.kind === 'example' ? 'Solution' : 'Proof';
+    $('proof-heading').textContent = node.kind === 'example' ? 'Solution' : node.proof ? 'Proof' : 'Exam scope';
     math.set($('proof'), node.proof || node.proofNote || '');
     $('negation-block').hidden = !node.negation;
     math.set($('negation'), node.negation || '');
@@ -190,7 +200,7 @@
       link.href = `${isAssigned ? 'psets' : 'practice'}.html#${problem.id}`;
       if (isAssigned) link.title = problem.title;
       item.append(link);
-      if (problem.scopeNote) item.append(make('span', 'practice-scope', 'Additional background'));
+      appendScopeLabel(item, problem, 'practice-scope');
       return item;
     }));
     renderConfidence();
@@ -230,6 +240,7 @@
     const note = $('result-storage-note');
     note.dataset.temporary = String(!confidence.persistent());
     note.textContent = confidence.persistent() ? 'Your confidence is saved in this browser.' : 'Browser storage is unavailable. Selections last only while this page is open.';
+    if (location.protocol === 'file:') note.textContent += ' Use the local web preview to share selections between pages.';
     for (const count of $('topic-index').querySelectorAll('[data-group-confidence]')) {
       count.textContent = groupConfidenceLabel(count.dataset.groupConfidence);
     }

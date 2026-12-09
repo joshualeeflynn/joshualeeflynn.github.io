@@ -1,6 +1,8 @@
 (function () {
   'use strict';
   const data = window.Exam3Data;
+  const { appendScopeLabel, isReviewTopic } = window.Exam3Core;
+  const reviewTopics = data.nodes.filter(isReviewTopic);
   const model = window.Exam3Core.createModel(data);
   const memory = window.Exam3ViewMemory.create('checklist');
   const store = window.Exam3Confidence.createStore(data, { psets: window.Exam3Psets, practice: window.Exam3Practice });
@@ -42,8 +44,11 @@
         row.id = node.id;
         const title = make('a', 'checklist-topic', node.title);
         title.href = `index.html#${node.id}`;
+        const topic = make('div', 'checklist-topic-info');
+        topic.append(title);
+        appendScopeLabel(topic, node);
         const rating = ratingControl(node.id);
-        row.append(title, rating.element);
+        row.append(topic, rating.element);
         list.append(row);
         rows.set(node.id, { row, rating });
       }
@@ -53,7 +58,7 @@
         saveView();
       });
       $('checklist-groups').append(section);
-      groups.set(group.id, { section, count, members });
+      groups.set(group.id, { section, count, members: members.filter(isReviewTopic) });
     }
   }
   function updateChecklist() {
@@ -93,18 +98,19 @@
     saveView();
   }
   function updateSummary() {
-    const confident = data.nodes.filter(node => store.get(node.id) === 'confident').length;
-    $('confidence-progress').max = data.nodes.length;
+    const confident = reviewTopics.filter(node => store.get(node.id) === 'confident').length;
+    $('confidence-progress').max = reviewTopics.length;
     $('confidence-progress').value = confident;
-    $('confidence-progress-label').textContent = `${confident}/${data.nodes.length} confident`;
+    $('confidence-progress-label').textContent = `${confident}/${reviewTopics.length} confident`;
     firstUnsure = window.Exam3StudyNavigation.createNavigation(data, store.snapshot()).first;
     const startReview = $('start-review');
     startReview.disabled = !firstUnsure;
     startReview.setAttribute('aria-label', firstUnsure ? `Start review: ${model.byId.get(firstUnsure).title}` : 'Start review');
-    startReview.title = firstUnsure ? `Start with ${model.byId.get(firstUnsure).title}` : 'All topics are Confident.';
+    startReview.title = firstUnsure ? `Start with ${model.byId.get(firstUnsure).title}` : 'All exam review topics are Confident.';
     const note = $('checklist-storage-note');
     note.dataset.temporary = String(!store.persistent());
     note.textContent = store.persistent() ? 'Saved in this browser.' : 'Storage unavailable: changes last only while this page is open.';
+    if (location.protocol === 'file:') note.textContent += ' Use the local web preview to share selections between pages.';
   }
   function refresh() { updateChecklist(); updateSummary(); }
   $('start-review').addEventListener('click', () => {

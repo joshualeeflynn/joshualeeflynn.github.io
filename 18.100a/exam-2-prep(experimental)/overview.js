@@ -19,7 +19,7 @@
     $('overview-error').hidden = false;
     return;
   }
-  const confidence = window.Exam2Confidence.createStore(data, { psets: window.Exam2Psets });
+  const confidence = window.Exam2Confidence.createStore(data, { psets: window.Exam2Psets, practice: window.Exam2Practice });
   const confidenceLabels = { confident: 'Confident', unsure: 'Unsure' };
   let selected = null;
   let selectedRating = null, selectedRatingId = null;

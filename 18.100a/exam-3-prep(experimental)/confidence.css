@@ -50,7 +50,9 @@ select:focus-visible, progress:focus-visible { outline: 3px solid var(--focus); 
 .checklist-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
 .checklist-row:last-child { border-bottom: 0; }
 .checklist-row:target { background: var(--soft); outline: 8px solid var(--soft); }
-.checklist-topic { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.checklist-topic-info { flex: 1; min-width: 0; padding-block: 3px; }
+.checklist-topic-info .scope-label { margin-inline-start: 7px; }
+.checklist-topic { font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
 .checklist-row .confidence-control { flex: 0 0 auto; }
 @media (max-width: 480px) { .checklist-summary { padding: 12px 14px; } .checklist-unit-count { margin-left: 6px; } }
 @media print { .confidence-control { display: none; } .checklist-row { break-inside: avoid; } }
